@@ -40,7 +40,7 @@ The one exception is `writing` findings (below): how I want text written is abou
    - **Friction**: repeated tool errors with the same cause (missing tool, wrong path, a skill that breaks in the bork container dir), permission prompts worth allowlisting, approvals that were always "yes"
    - **Memory**: duplicates, contradictions, stale facts, relative dates, memories that belong in rules instead
    - **Writing**: I corrected text an agent wrote for me (a reply, PR, ticket, commit, Slack draft, doc) the same way two or more times, e.g. "too verbose", "full of jargon", "assumes I know X", "sounds like AI". Propose a rule for `~/.claude/rules/writing-style.md` (target `dotfiles`, kind `writing`):
-     - One bullet that names the pattern and the fix: "Don't X; do Y", e.g. "Don't assume the reader knows the codebase; say what a term means the first time you use it"
+     - One bullet that names the pattern and the fix: "Don't X, do Y", e.g. "Don't assume the reader knows the codebase, say what a term means the first time you use it"
      - Check the existing bullets first. If one already covers it, propose sharper wording for that bullet (kind `broken-rule`) instead of a new one
      - Any example in the rule is invented and generic. Nothing from the corrected text: no names, products, projects, tickets or phrases from a work session
      - Evidence is the count and the kind of correction ("3 × asked to cut length, in 2 sessions"), plus a short quote only from `personal` sessions

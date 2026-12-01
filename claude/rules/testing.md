@@ -8,7 +8,7 @@ Add tests for new features and bug fixes without asking, where they make sense. 
 - Business rules, validation and error paths (the cases that would hurt in production)
 - Edge cases: empty, null/undefined, boundaries, duplicates, permissions
 - Bug fixes: a test that fails without the fix
-- Prefer unit tests; add integration tests when behaviour crosses a boundary (DB, API, other services)
+- Prefer unit tests, and add integration tests when behaviour crosses a boundary (DB, API, other services)
 - Write the tests first when it helps pin down the behaviour (TDD)
 
 ## What not to test

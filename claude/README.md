@@ -41,6 +41,7 @@ claude/
 │   ├── pre-review/
 │   ├── review-session/
 │   ├── cleanup/
+│   ├── deslop/                # Rewrites text in my voice (see rules/writing-style.md)
 │   ├── code-simplifier/
 │   ├── handoff/
 │   ├── land/
@@ -97,12 +98,13 @@ Claude Code merged custom commands into skills, so every skill here is both a `/
 | `pr`                         | Open a PR and link it to the bork issue                    |
 | `review`                     | Review a diff, file or PR on two axes: standards and spec  |
 | `pre-review`                 | Run `review` + `/simplify` on a PR before others review it (manual only) |
-| `review-session`             | Open yolo-mode Codex/Claude reviews of the bork issue's PRs in tmux windows; `done` closes them (manual only) |
+| `review-session`             | Open yolo-mode Codex/Claude reviews of the bork issue's PRs in tmux windows, and `done` closes them (manual only) |
 | `cleanup`                    | Remove noise: useless comments, debug code, dead code      |
+| `deslop`                     | Rewrite text in my voice: no slop, semicolons or em-dashes |
 | `code-simplifier`            | Simplify recently changed code without changing behaviour  |
 | `handoff`                    | Save the session to `planning.md` for `/compact`, a new session or a bork sub-issue (manual only) |
 | `land`                       | "Ready to merge?" check, and tidy-up after I merge (pull `main/`, move the bork issue to done) |
-| `dream`                      | Daily review of my transcripts into a report of proposed rule/skill/settings/memory changes; `/dream apply` walks me through it (manual only, runs via launchd) |
+| `dream`                      | Daily review of my transcripts into a report of proposed rule/skill/settings/memory changes, and `/dream apply` walks me through it (manual only, runs via launchd) |
 | `ticket`                     | Write a ticket in my Goal / Context / Acceptance criteria format |
 | `worktree`                   | Create a bork worktree with `planning.md` + decisions file |
 | `stacking-pr`                | Stacked PRs with the `gh stack` extension                  |

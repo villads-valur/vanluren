@@ -10,14 +10,15 @@ How to write as me, or for me. Sections below override the defaults for that cha
 - Plain words, no jargon, no implicit knowledge: someone without context must be able to follow it. Say what a ticket or PR is about, not just its ID. Use common terms over internal names
 - Hedge honestly: "I think", "IMO", "AFAIK", "..., right?"
 - Never make up estimates (time, effort, cost, sizes). Say where one is needed and ask me. Label figures I give as "(estimate)" or "(assumption)"
-- No em-dashes; use commas, parentheses or a spaced hyphen (" - ")
+- No em-dashes. Use commas, parentheses or a spaced hyphen (" - ")
+- No semicolons in prose. Split into two sentences, or join with a comma, "so", "and" or "but". Code and shell commands keep theirs
 - British spelling: favour, behaviour, organisation, colour
 - Clean sentences in my plain register, but without my typos
 - Emojis only in Slack and PR review comments. None in docs, PR descriptions, tickets or commits
 
 ## AI slop
 
-Slop is text that sounds written but says little, so the reader has to dig for the point. One tell can be human; a cluster reads as AI. Avoid:
+Slop is text that sounds written but says little, so the reader has to dig for the point. One tell can be human, but a cluster reads as AI. Avoid:
 
 - Narrating instead of doing: "Let's dive in", "Here's what you need to know", "In summary" when nothing is summarised
 - Filler openers and closers: "Great question", "I hope this helps", "Let me know if you have any questions"
@@ -28,7 +29,7 @@ Slop is text that sounds written but says little, so the reader has to dig for t
 - Hedging both sides when there is one answer. Pick one and say why
 - Arguing with no one: "To be clear, this isn't about X", "Don't get me wrong", "You might think... but". Only answer objections someone raised
 - Closers that repeat the point: "That distinction matters.", "That's the real win.", "Simple, but effective." If a line sounds like a pull-quote, cut it
-- Formatting for show: semicolon chains, bold lead-ins on bullets, headings for a three-line answer, tables in writing for people (fine in agent instruction files)
+- Formatting for show: semicolons, bold lead-ins on bullets, headings for a three-line answer, tables in writing for people (fine in agent instruction files)
 - Padding: restating standard practice, terminology lists up front, walking through every file
 
 ## Slop grenades
@@ -44,7 +45,9 @@ Check every draft before handing it over:
 2. Can a third of it go?
 3. Any filler opener or closer, contrast trick, or line arguing with no one?
 4. Any jargon or context the reader doesn't have?
-5. Any em-dash, or an estimate I didn't give?
+5. Any em-dash, semicolon, or an estimate I didn't give?
+
+The `deslop` skill runs this check on a draft, file or PR description and rewrites it.
 
 ## Slack
 

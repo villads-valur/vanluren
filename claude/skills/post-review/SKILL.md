@@ -16,7 +16,7 @@ tuicr review list --all
 ```
 
 - Pick the PR session (`kind: "pr"`, slug `gh:<owner>/<repo>/pr/<n>`) I mean. One active PR session: show its slug and comment count and ask me to confirm. Several: ask which
-- Read the comments: `tuicr review comments --session <slug>`. Each has `path`, `start_line`, `end_line`, `side`, `comment_type`, `author` and `content`. No `path` means a review-level comment; a `path` with no line is a file comment
+- Read the comments: `tuicr review comments --session <slug>`. Each has `path`, `start_line`, `end_line`, `side`, `comment_type`, `author` and `content`. No `path` means a review-level comment, and a `path` with no line is a file comment
 - No PR session (a local review): ask for the PR number, and use `--repo <repo-root>` to read it
 - If the CLI can't find it, ask me to paste the export from `y` / `:clip` instead
 
@@ -60,7 +60,7 @@ For comments posted verbatim:
 
 ### Comment type prefix
 
-My tuicr types are `question`, `nit`, `issue` and `suggestion`; prefix each comment with `<type>:` (e.g. `nit: ...`). Older sessions may have other types such as `nitpick` or `note`: use `nit:` for `nitpick` and `<type>:` for the rest. Untyped comments (`none`) get no prefix, unless the text already starts with a label.
+My tuicr types are `question`, `nit`, `issue` and `suggestion`. Prefix each comment with `<type>:` (e.g. `nit: ...`). Older sessions may have other types such as `nitpick` or `note`: use `nit:` for `nitpick` and `<type>:` for the rest. Untyped comments (`none`) get no prefix, unless the text already starts with a label.
 
 ### GitHub API mapping
 

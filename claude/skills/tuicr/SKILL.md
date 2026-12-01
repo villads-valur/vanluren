@@ -7,7 +7,7 @@ allowed-tools: Read, Grep, Glob, Edit, Bash(tuicr:*), Bash(tmux:*), Bash(git:*),
 
 # tuicr
 
-[tuicr](https://github.com/agavra/tuicr) is a terminal code review tool. I review in the TUI; you use the `tuicr review` CLI to find sessions, read my comments and add your own. My config is in `~/.config/tuicr/config.toml` (from my dotfiles).
+[tuicr](https://github.com/agavra/tuicr) is a terminal code review tool. I review in the TUI, and you use the `tuicr review` CLI to find sessions, read my comments and add your own. My config is in `~/.config/tuicr/config.toml` (from my dotfiles).
 
 ## Pick the workflow
 
@@ -42,11 +42,11 @@ Open it next to this session and signal when it closes. Use the same channel nam
 tmux new-window -n tuicr -c <repo-root> "tuicr <scope>; tmux wait-for -S tuicr-$(tmux display -p '#S')"
 ```
 
-Then run `tmux wait-for tuicr-<session>` with Bash `run_in_background: true`. You're notified when I quit tuicr; don't poll and never `sleep`. Tell me in one line that tuicr is open in the `tuicr` window.
+Then run `tmux wait-for tuicr-<session>` with Bash `run_in_background: true`. You're notified when I quit tuicr, so don't poll and never `sleep`. Tell me in one line that tuicr is open in the `tuicr` window.
 
 - If a `tuicr` window already exists, ask before opening another
 - Not in tmux (`$TMUX` unset): ask me to start tuicr myself, then find the session once I say it's open
-- tuicr handles git and jj, so don't pre-check the repo with `git rev-parse`; let tuicr report it
+- tuicr handles git and jj, so don't pre-check the repo with `git rev-parse`. Let tuicr report it
 - If I say my comments are ready before quitting, read them straight away
 
 ## 1. I review your changes
@@ -65,7 +65,7 @@ Each comment has `id`, `path`, `start_line`, `end_line`, `side`, `comment_type`,
 - `nit`: fix if it's quick
 - `none` (untyped): read the content to decide
 
-My comments are the review, so fix them unless one is wrong or would break something; then say so instead of fixing it. Comments from another author (an agent) are suggestions: check them against the code first.
+My comments are the review, so fix them unless one is wrong or would break something. Then say so instead of fixing it. Comments from another author (an agent) are suggestions: check them against the code first.
 
 No comments doesn't always mean nothing to fix:
 
@@ -80,7 +80,7 @@ When done, report what you fixed (`file:line` + one line each), the questions yo
 2. Run the `review` skill on the same diff. Its checks, finding verification and voice apply here. Rebuild the diff the session shows:
    - `…/pr/<n>`: `gh pr diff <n>`
    - `worktree/<head>` or `staged-and-unstaged/<head>`: `git diff HEAD`
-   - `staged/<head>`: `git diff --cached`; `unstaged/<head>`: `git diff`
+   - `staged/<head>`: `git diff --cached`, `unstaged/<head>`: `git diff`
    - `commits/<base>..<head>`: `git diff <base>~1..<head>` (endpoints are inclusive)
    - `worktree-and-commits/<base>..<head>`: `git diff <base>~1`
    - Check the file count against `file_count`. If it differs, every line number will be off

@@ -44,7 +44,7 @@ Use the five rules below to pick the right replacement.
 
 ### 3. Verify
 
-Run the project's own lint, type-check and test scripts (see `package.json`; in a monorepo, the changed package's scripts), with the package manager its lockfile implies (`yarn.lock`, `pnpm-lock.yaml`, `bun.lock`, `package-lock.json`).
+Run the project's own lint, type-check and test scripts (see `package.json`, or in a monorepo, the changed package's scripts), with the package manager its lockfile implies (`yarn.lock`, `pnpm-lock.yaml`, `bun.lock`, `package-lock.json`).
 
 ## The Escape Hatch: useMountEffect
 

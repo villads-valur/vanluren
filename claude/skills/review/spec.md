@@ -16,8 +16,8 @@ Quote the spec or description line for each Spec finding.
 
 Judge the description itself, separately from the code:
 
-- **AI slop**: filler and generic phrasing ("This PR introduces a comprehensive solution..."), headings with nothing useful under them, a file-by-file retelling of the diff instead of the why, overclaiming ("robust", "seamless"), em-dash or emoji-heavy lists
-- **Unclear**: a reviewer can't tell what changed, why, or how to test it; the important change is buried
+- **AI slop**: filler and generic phrasing ("This PR introduces a comprehensive solution..."), headings with nothing useful under them, a file-by-file retelling of the diff instead of the why, overclaiming ("robust", "seamless"), em-dashes, semicolons or emoji-heavy lists
+- **Unclear**: a reviewer can't tell what changed, why, or how to test it, or the important change is buried
 - **Jargon**: unexplained acronyms, internal names or buzzwords someone outside the team wouldn't follow
 
 These are observations for me, not comments to post. I decide whether to raise them.

@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Dream
 
-Learn from how I actually used Claude since the last dream, and turn that into concrete, small improvements to my setup. You only ever propose in `run`; changes happen in `apply`, with me.
+Learn from how I actually used Claude since the last dream, and turn that into concrete, small improvements to my setup. You only ever propose in `run`. Changes happen in `apply`, with me.
 
 - Dreams dir: `~/.claude/dreams/` (`<date>/digest.md`, `<date>/report.md`). Not in any repo, keep it that way
 - Latest report: !`find ~/.claude/dreams -name 'report*.md' 2>/dev/null | sort | tail -1 | grep . || echo none`
@@ -32,7 +32,7 @@ The one exception is `writing` findings (below): how I want text written is abou
 
 1. **Digest**: use the file given in `$ARGUMENTS`, else run `${CLAUDE_SKILL_DIR}/extract.sh` and use the path it prints. Each `##` section is one session: `personal`/`work`, cwd, title, then my prompts (`you:`), slash commands (`cmd:`), `INTERRUPT`, `REJECTED` tool calls, `PERMISSION PROMPT`s, tool `ERROR`s and tool counts
 2. **Current setup**: read `~/.claude/CLAUDE.md`, `~/.claude/rules/*.md`, the `description` of each `~/.claude/skills/*/SKILL.md`, `~/.claude/settings.json` (permissions), every `~/.claude/projects/*/memory/MEMORY.md`, and the last 3 reports (don't re-propose something I rejected unless the evidence is new)
-3. **Look for** (signal over volume; one occurrence is an anecdote, two or more is a pattern):
+3. **Look for** (signal over volume: one occurrence is an anecdote, two or more is a pattern):
    - **Corrections**: I said no, redirected, repeated myself, or interrupted. What rule would have prevented it?
    - **Broken rules**: a rule exists but Claude didn't follow it. Propose a sharper wording, moving it to a skill, or enforcing it in settings/hooks
    - **Dead weight**: rules that never mattered, skills never used, duplicated instructions between files
@@ -40,7 +40,7 @@ The one exception is `writing` findings (below): how I want text written is abou
    - **Friction**: repeated tool errors with the same cause (missing tool, wrong path, a skill that breaks in the bork container dir), permission prompts worth allowlisting, approvals that were always "yes"
    - **Memory**: duplicates, contradictions, stale facts, relative dates, memories that belong in rules instead
    - **Writing**: I corrected text an agent wrote for me (a reply, PR, ticket, commit, Slack draft, doc) the same way two or more times, e.g. "too verbose", "full of jargon", "assumes I know X", "sounds like AI". Propose a rule for `~/.claude/rules/writing-style.md` (target `dotfiles`, kind `writing`):
-     - One bullet that names the pattern and the fix: "Don't X; do Y", e.g. "Don't assume the reader knows the codebase; say what a term means the first time you use it"
+     - One bullet that names the pattern and the fix: "Don't X, do Y", e.g. "Don't assume the reader knows the codebase, say what a term means the first time you use it"
      - Check the existing bullets first. If one already covers it, propose sharper wording for that bullet (kind `broken-rule`) instead of a new one
      - Any example in the rule is invented and generic. Nothing from the corrected text: no names, products, projects, tickets or phrases from a work session
      - Evidence is the count and the kind of correction ("3 × asked to cut length, in 2 sessions"), plus a short quote only from `personal` sessions
@@ -59,7 +59,7 @@ The one exception is `writing` findings (below): how I want text written is abou
 
 - Target: dotfiles | local (<project>) | memory (<project>)
 - Kind: correction | broken-rule | dead-weight | skill | friction | memory | writing
-- Evidence: <count> × in <sessions or projects>; <short paraphrase or, for personal sessions only, a short quote>
+- Evidence: <count> × in <sessions or projects>, <short paraphrase or, for personal sessions only, a short quote>
 - Change: <file> — <what and why, one or two lines>
 
   ```diff
@@ -75,5 +75,5 @@ The one exception is `writing` findings (below): how I want text written is abou
 2. Go through them one at a time: show title, evidence and diff, then ask accept / edit / reject / skip (AskUserQuestion, batch up to 4 small ones). Write the answer back to `Status:` (`accepted`, `rejected: <reason>`, `skipped`)
 3. Apply accepted ones:
    - `memory` and `local`: edit the files directly
-   - `dotfiles`: re-check the diff against the public-repo rule first; if anything work-related slipped in, rewrite it generically or drop it and tell me. For `writing` rules, also check that every example is invented. Then, in the dotfiles bork project (`~/code/personal/vanluren`), create an issue (`bork issue create "Dream <date>"`) and its worktree (`bork worktree <id> dream-<date>`), make all accepted `dotfiles` changes there (never in `main/`), commit, and ask before pushing or opening the PR
+   - `dotfiles`: re-check the diff against the public-repo rule first. If anything work-related slipped in, rewrite it generically or drop it and tell me. For `writing` rules, also check that every example is invented. Then, in the dotfiles bork project (`~/code/personal/vanluren`), create an issue (`bork issue create "Dream <date>"`) and its worktree (`bork worktree <id> dream-<date>`), make all accepted `dotfiles` changes there (never in `main/`), commit, and ask before pushing or opening the PR
 4. Summarise: applied, rejected, left open

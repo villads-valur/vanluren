@@ -10,7 +10,7 @@ allowed-tools: Read, Edit, Write, Bash(bork issue list:*), Bash(gh pr view:*), B
 
 launch reviewers → wait for their reports → triage → fix → report to me → clean up
 
-The goal is to catch the problems that matter before merge, not to make the PR bulletproof against every edge case. Keep it to two rounds at most (the first review plus one follow-up that only checks the fixes); after that, anything left goes to me instead of into another round. Only fix realistic findings (see "Review Loops" in `~/.claude/rules/workflow.md`).
+The goal is to catch the problems that matter before merge, not to make the PR bulletproof against every edge case. Keep it to two rounds at most (the first review plus one follow-up that only checks the fixes). After that, anything left goes to me instead of into another round. Only fix realistic findings (see "Review Loops" in `~/.claude/rules/workflow.md`).
 
 The reviewer runs in a separate tmux window of this session (one session per bork issue) in yolo mode, so it never stops for approvals. It can technically write, so its prompt is what keeps it read-only. It writes its findings to a report file, and that file is how you get the result back. Nothing is posted to GitHub.
 
@@ -70,7 +70,7 @@ Per PR, in `$TMPDIR/bork-review/` (`<id>` is the bork issue ID):
    ${CLAUDE_SKILL_DIR}/wait-for-report.sh <session> review-<agent>-<n> "$TMPDIR/bork-review/<id>-pr-<n>-report.md"
    ```
 
-   It exits with `DONE: ...` once the report exists, or `FAILED: ...` if the reviewer exits or its window closes without one. Tell me in one line that the review is running and which window to watch, then keep working or end the turn. You'll be notified when it exits; don't poll it, and never `sleep` in the foreground.
+   It exits with `DONE: ...` once the report exists, or `FAILED: ...` if the reviewer exits or its window closes without one. Tell me in one line that the review is running and which window to watch, then keep working or end the turn. You'll be notified when it exits, so don't poll it, and never `sleep` in the foreground.
    - On `FAILED`: capture the pane, tell me what happened, and ask whether to relaunch
 
 6. **Triage** each report as soon as it's ready. The reviewer can be wrong, so check every finding against the code yourself before acting:
@@ -89,7 +89,7 @@ Per PR, in `$TMPDIR/bork-review/` (`<id>` is the bork issue ID):
 8. **Clean up** once the findings are handled (fixed, dismissed, or handed to me), or when I run `/review-session done`:
    - List this session's review windows: `tmux list-windows -F '#I:#W' | grep ':review-'`
    - If an agent in one is still working, ask before killing it
-   - `tmux kill-window -t <session>:<window-name>` for each `review-*` window this skill created; never touch this session's own window or any others
+   - `tmux kill-window -t <session>:<window-name>` for each `review-*` window this skill created. Never touch this session's own window or any others
    - `rm -f "$TMPDIR"/bork-review/<id>-pr-*`
    - Confirm in one line which windows were closed
 
@@ -98,13 +98,13 @@ Per PR, in `$TMPDIR/bork-review/` (`<id>` is the bork issue ID):
 ```
 Review PR #<n> (<url>): <head-branch> → <base-branch>, head commit <sha>.
 
-Follow ~/.claude/skills/review/SKILL.md and the files it links (checks.md, smells.md, spec.md, report.md in the same folder): its checks, finding verification and report format (High/Medium/Low, file:line, plain description, conventional-comment draft, PR description notes, verdict).
+Follow ~/.claude/skills/review/SKILL.md and the files it links (checks.md, smells.md, spec.md, report.md in the same folder): its checks, finding verification and report format. The report must open with one or two plain sentences on what the PR is trying to do, then the PR description notes and the verdict, and only then the findings (High/Medium/Low, file:line, plain description, conventional-comment draft). Write it in plain, short sentences with no em-dashes or semicolons.
 
 - Diff: `gh pr diff <n>` or `git diff origin/<base>...<sha>`
-- PR description and linked issues: `gh pr view <n>`; bork issue: `bork issue show <id>`
-- File context: read files at the PR head with `git show <sha>:<path>`; the working tree may be on a different branch
+- PR description and linked issues: `gh pr view <n>`. Bork issue: `bork issue show <id>`
+- File context: read files at the PR head with `git show <sha>:<path>`, as the working tree may be on a different branch
 
-Focus on what matters: bugs that can realistically happen, security, data loss, and missing required behaviour. Every finding needs a concrete failure scenario that's reachable with the real callers and inputs; drop unrealistic edge cases and theoretical what-ifs rather than listing them. A short report is fine, and "nothing High or Medium" is a valid result.
+Focus on what matters: bugs that can realistically happen, security, data loss, and missing required behaviour. Every finding needs a concrete failure scenario that's reachable with the real callers and inputs. Drop unrealistic edge cases and theoretical what-ifs rather than listing them. A short report is fine, and "nothing High or Medium" is a valid result.
 
 Read-only: don't edit files in the repo, check out branches, commit, push or post to GitHub.
 

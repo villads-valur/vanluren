@@ -2,7 +2,7 @@
 
 Code smells from Martin Fowler's _Refactoring_ (chapter 3). Use them even in repos with no written standards. Report a smell as "possible ...", never as a hard rule, and let the repo's own standards win when they disagree.
 
-- **Mysterious Name**: you can't tell from the name what a variable, function or type is for. Suggest a clearer name; if none fits, the code is probably doing too much
+- **Mysterious Name**: you can't tell from the name what a variable, function or type is for. Suggest a clearer name. If none fits, the code is probably doing too much
 - **Duplicated Code**: the same logic appears more than once in the change. Pull it into one place both can call
 - **Feature Envy**: a function works mostly with another module's data. Move it next to that data
 - **Data Clumps**: the same group of values gets passed around together. Turn them into one type

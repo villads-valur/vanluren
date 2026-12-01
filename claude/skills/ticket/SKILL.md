@@ -36,7 +36,8 @@ Original reference: [link]
   - Focus on what the user can do/see
   - Include UI details (labels, placeholders, actions)
   - Be concrete and testable
-- Never mention bork issue IDs (`{project}-{n}`), worktree names or local paths; they're internal. Link real tickets and PRs instead
+- Never mention bork issue IDs (`{project}-{n}`), worktree names or local paths, as they're internal. Link real tickets and PRs instead
+- Write it in my style (`~/.claude/rules/writing-style.md`): plain words, no em-dashes or semicolons
 
 ## Process
 

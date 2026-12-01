@@ -15,12 +15,12 @@ Curated from Vercel's [agent-skills react-best-practices](https://github.com/ver
 ## Scope
 
 - Framework: plain React 19 and React Native. Next.js-specific rules (RSC, Server Actions, `next/dynamic`, `after()`, hydration) are excluded.
-- Bundle-size section is intentionally dropped; rely on Vite/Metro defaults and the barrel-import avoidance baked into most modern libraries.
+- Bundle-size section is intentionally dropped. Rely on Vite/Metro defaults and the barrel-import avoidance baked into most modern libraries.
 - Web-only rules carry a `> **Platform:** Web only` callout.
 
 ## Authority vs existing rules
 
-- `no-use-effect` skill overrides Vercel's "Effect Checklist". Never justify a new `useEffect`; use the five replacement patterns and `useMountEffect` escape hatch.
+- `no-use-effect` skill overrides Vercel's "Effect Checklist". Never justify a new `useEffect`. Use the five replacement patterns and `useMountEffect` escape hatch.
 - Manual memoization rules (`rerender-memo`, `rerender-memo-with-default-value`, `rerender-simple-expression-in-memo`, `rerender-functional-setstate`, `rerender-split-combined-hooks`) only apply when [React Compiler](https://react.dev/learn/react-compiler) is disabled or the file has `'use no memo'`. Otherwise skip.
 
 ## When to Apply

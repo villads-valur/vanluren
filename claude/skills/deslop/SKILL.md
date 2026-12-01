@@ -22,9 +22,10 @@ From `$ARGUMENTS`:
 
 1. **Point first**: find the one thing the reader needs and put it in the first line. If you can't find it, ask me instead of guessing
 2. **Cut**: drop everything in the "AI slop" list, sentences that repeat an earlier one, and context the reader already has. Aim to lose a third
-3. **Punctuation**: no em-dashes and no semicolons. Split the sentence, or join with a comma, "so", "and" or "but". A colon is fine before a list or an explanation
-4. **Words**: plain words over jargon and internal names, British spelling, honest hedges ("I think", "AFAIK") where I'm not sure
-5. **Shape**: undo formatting for show. Bold lead-ins, headings on short answers, groups of three and tables in text for people all go
+3. **Length**: shorter is better, less with more is better, keep the sentences and entire thing short and sweet.
+4. **Punctuation**: no em-dashes and no semicolons. Split the sentence, or join with a comma, "so", "and" or "but". A colon is fine before a list or an explanation
+5. **Words**: plain words over jargon and internal names, British spelling, honest hedges ("I think", "AFAIK") where I'm not sure
+6. **Shape**: undo formatting for show. Bold lead-ins, headings on short answers, groups of three and tables in text for people all go
 
 Then check the result against the five questions at the end of "Slop grenades" in the writing style rules.
 
@@ -33,6 +34,7 @@ Then check the result against the five questions at the end of "Slop grenades" i
 - Change the meaning, or add facts, numbers or estimates that weren't there. If something is unclear, keep it and flag it
 - Touch code blocks, inline code, commands, quotes from other people, links or names
 - Polish it into something formal. Short and a bit rough beats smooth
+- Say more than is needed, if you want to add points ask me before
 
 ## Mechanical check
 

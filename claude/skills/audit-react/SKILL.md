@@ -43,7 +43,7 @@ Detect platform for each file:
 
 ### 2. Run the checklist
 
-Go through every category below. For each file, produce zero or more findings. Do not skip categories silently; if nothing applies say "clean" in the summary.
+Go through every category below. For each file, produce zero or more findings. Do not skip categories silently. If nothing applies, say "clean" in the summary.
 
 #### A. Waterfalls (CRITICAL)
 
@@ -159,7 +159,7 @@ Quick sanity checks:
 - Controlled vs uncontrolled inputs consistent
 - Loading, empty, and error states handled (not just happy path)
 - `key` prop on lists uses a stable id, not index, for mutable lists
-- Accessibility: interactive elements have accessible names; images have alt text (web) or `accessibilityLabel` (RN); focus order is sensible
+- Accessibility: interactive elements have accessible names, images have alt text (web) or `accessibilityLabel` (RN), and focus order is sensible
 - Large components split by responsibility (hooks, derived values, handlers, early returns, JSX in that order — see `no-use-effect` SKILL.md)
 
 ### 3. Output format
@@ -172,7 +172,7 @@ Produce findings grouped by severity. Each finding on one line where possible, w
   See: react-performance/rules/async-parallel.md
 
 [HIGH] src/chat/ChatList.tsx:78 — rerender-no-inline-components
-  `MessageRow` is defined inside `ChatList`; it remounts on every parent render
+  `MessageRow` is defined inside `ChatList`, so it remounts on every parent render
   and loses focus / local state.
 
 [HIGH] src/chat/ChatList.tsx:112 — no-use-effect Rule 2
@@ -183,7 +183,7 @@ Produce findings grouped by severity. Each finding on one line where possible, w
   component.
 
 [LOW] src/chat/ChatList.tsx:203 — js-set-map-lookups
-  `userIds.includes(id)` inside a loop over N messages; O(N*M). Build a Set once.
+  `userIds.includes(id)` inside a loop over N messages is O(N*M). Build a Set once.
 
 [SUGGESTION] src/chat/ChatList.tsx:54 — rerender-transitions
   Filter update is non-urgent. Consider startTransition to keep typing responsive.
@@ -213,7 +213,7 @@ After findings, output a short top-5 action list:
 
 ## Rules
 
-- Read-only. Do not edit files during an audit; propose changes, don't make them.
+- Read-only. Do not edit files during an audit: propose changes, don't make them.
 - If asked to fix, spin up a fresh turn or invoke the relevant rule + `no-use-effect` skill.
 - Keep findings concrete: always a file, line, rule slug, and one-sentence reason.
 - If a category is clean, say so in the summary. Don't invent findings.

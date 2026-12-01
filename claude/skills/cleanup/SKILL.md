@@ -27,7 +27,7 @@ Based on `$ARGUMENTS`:
 
 ### 1. Useless Comments (Auto-remove)
 
-Comments that state WHAT the code does are noise. Good naming makes the WHAT obvious; comments should only explain WHY.
+Comments that state WHAT the code does are noise. Good naming makes the WHAT obvious, so comments should only explain WHY.
 
 **Remove:**
 ```ts

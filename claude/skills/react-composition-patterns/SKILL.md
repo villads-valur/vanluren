@@ -34,13 +34,13 @@ Curated from Vercel's [agent-skills composition-patterns](https://github.com/ver
 | Rule | When |
 |------|------|
 | `architecture-avoid-boolean-props` | A component is gaining `isXyz` / `hasXyz` flags to switch behavior |
-| `architecture-compound-components` | A component (Tabs, Menu, Dialog) has many props; expose subcomponents instead |
+| `architecture-compound-components` | A component (Tabs, Menu, Dialog) has many props, so expose subcomponents instead |
 
 ### 2. State Management (MEDIUM)
 
 | Rule | When |
 |------|------|
-| `state-lift-state` | Siblings need shared state; prop-drilling is getting noisy |
+| `state-lift-state` | Siblings need shared state, and prop-drilling is getting noisy |
 | `state-decouple-implementation` | Provider exposes raw `useState`/`useReducer` shape to consumers |
 | `state-context-interface` | Designing a context that should be swappable / testable |
 
@@ -55,12 +55,12 @@ Curated from Vercel's [agent-skills composition-patterns](https://github.com/ver
 
 | Rule | When |
 |------|------|
-| `react19-no-forwardref` | Writing or migrating components in a React 19 codebase; drop `forwardRef`, use `use()` instead of `useContext()` |
+| `react19-no-forwardref` | Writing or migrating components in a React 19 codebase: drop `forwardRef`, use `use()` instead of `useContext()` |
 
 ## Companion skills
 
 - `react-performance` — performance rules (waterfalls, re-renders, rendering, JS hot paths)
-- `audit-react` — end-to-end component audit; cross-references both this skill and `react-performance`
+- `audit-react` — end-to-end component audit, cross-references both this skill and `react-performance`
 - `no-use-effect` — authoritative on effects
 
 ## How to Use

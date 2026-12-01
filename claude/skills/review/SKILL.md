@@ -35,7 +35,7 @@ The diff alone hides most real bugs, so before judging anything:
   2. The bork issue (`bork issue show "$BORK_ISSUE_ID"`) and its linked Linear ticket
   3. The worktree's `.claude/planning.md`
   4. Ask me. If there's no spec, skip the Spec checks and say so
-- Run the repo's lint and typecheck scripts if they finish quickly (check `package.json`); report real failures instead of guessing what tooling would catch
+- Run the repo's lint and typecheck scripts if they finish quickly (check `package.json`), and report real failures instead of guessing what tooling would catch
 
 ## 3. Check
 
@@ -44,7 +44,7 @@ Two axes, kept apart so passing one doesn't hide failing the other:
 - **Standards**: is the code correct, safe and up to my standards?
 - **Spec**: does it do what the issue asked for?
 
-Read and apply each of these files (next to this SKILL.md) before judging the code; together they are the checklist:
+Read and apply each of these files (next to this SKILL.md) before judging the code. Together they are the checklist:
 
 - [checks.md](checks.md): correctness, security, data, code quality, tests
 - [smells.md](smells.md): code smell baseline

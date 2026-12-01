@@ -50,5 +50,5 @@ Get a PR into shape before a human looks at it: review it for issues, simplify t
 ## Rules
 
 - Never post comments to GitHub or push without asking
-- Don't change behaviour; flag anything that needs a behaviour change instead of fixing it
-- Stay inside the PR's diff; don't refactor untouched code
+- Don't change behaviour. Flag anything that needs a behaviour change instead of fixing it
+- Stay inside the PR's diff, and don't refactor untouched code

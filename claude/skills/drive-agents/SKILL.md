@@ -6,7 +6,7 @@ allowed-tools: Read, Bash(bork issue list:*), Bash(bork issue show:*), Bash(tmux
 
 # Drive agents
 
-Each bork issue runs its agent in its own tmux session, named `<project>-<issue-id>` (e.g. `arcane-life-arcane-life-23`). The agent is in window `0`, and window `1` is a plain terminal. Don't rediscover this each time; use the commands below.
+Each bork issue runs its agent in its own tmux session, named `<project>-<issue-id>` (e.g. `arcane-life-arcane-life-23`). The agent is in window `0`, and window `1` is a plain terminal. Don't rediscover this each time, use the commands below.
 
 ## Context
 
@@ -17,8 +17,8 @@ Each bork issue runs its agent in its own tmux session, named `<project>-<issue-
 ## Find and read
 
 - Issues, worktrees and agents: `bork issue list --json` (or `bork issue show <id>`)
-- What an agent is doing: `tmux capture-pane -p -J -t <session>:0 -S -80`. Don't pipe pane output through `cut`; escape codes break it
-- Status without reading the pane: `jq -r .status "$BORK_STATUS_DIR/<project>-<issue-id>.json"`. `Busy` is working; `Idle`, `WaitingInput`, `WaitingPermission` and `WaitingApproval` mean it's waiting for someone
+- What an agent is doing: `tmux capture-pane -p -J -t <session>:0 -S -80`. Don't pipe pane output through `cut`, as escape codes break it
+- Status without reading the pane: `jq -r .status "$BORK_STATUS_DIR/<project>-<issue-id>.json"`. `Busy` is working. `Idle`, `WaitingInput`, `WaitingPermission` and `WaitingApproval` mean it's waiting for someone
 
 ## Send a prompt
 

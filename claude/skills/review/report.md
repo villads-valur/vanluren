@@ -1,5 +1,12 @@
 # Report Format
 
+Start with:
+
+- A short sweet description of what the pr is trying to achieve in as simple terms as possible. Write in my style (`~/.claude/rules/writing-style.md`): short, lead with the point, then a brief reason, friendly, a question when the author may know better, no em-dashes or semicolons, no filler
+
+- **PR description**: either "Clear" or the slop/clarity/jargon problems you found, each with the quoted phrase and a short note on why it's a problem. Add an optional comment draft in my style (e.g. `suggestion (non-blocking): ...`) that I can use if I decide to raise it
+- Verdict: **Approve**, **Approve with nits** or **Changes needed**
+
 Group findings by severity. Within each group, order by importance and tag each with its axis.
 
 - **High**: bugs, security holes, data loss or corruption, missing required behaviour. Should block the merge
@@ -26,15 +33,8 @@ issue (blocking): If `items` is empty this returns `undefined`, so the total on 
 
 Comment drafts are for me to pick from and maybe post on the PR as part of my own review, so write them as me, speaking to the PR author:
 
-- Use [conventional comments](https://conventionalcomments.org): `issue`, `suggestion`, `question`, `nitpick`, `praise`, with `(blocking)` on High findings and `(non-blocking)` where it helps
+- Use [conventional comments](https://conventionalcomments.org): `issue`, `suggestion`, `question`, `nit`
 - Write in my style (`~/.claude/rules/writing-style.md`): short, lead with the point, then a brief reason, friendly, a question when the author may know better, no em-dashes or semicolons, no filler
 - Ready to paste into GitHub as-is: one or two sentences, a small code suggestion only when it makes the point clearer
-
-End with:
-
-- **PR description**: either "Clear" or the slop/clarity/jargon problems you found, each with the quoted phrase and a short note on why it's a problem. Add an optional comment draft in my style (e.g. `suggestion (non-blocking): ...`) that I can use if I decide to raise it
-- Up to three `praise` items worth mentioning, if any
-- Summary: count per severity and per axis, the checks run (lint/typecheck) and their result
-- Verdict: **Approve**, **Approve with nits** or **Changes needed**
 
 Never post the drafts or anything else to GitHub yourself. I decide what goes on the PR.

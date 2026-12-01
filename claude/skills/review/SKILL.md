@@ -67,4 +67,4 @@ Aim for the few findings that matter, not an exhaustive list. A short review I a
 
 ## 5. Report
 
-Write the report exactly as described in [report.md](report.md): High/Medium/Low groups, `file:line`, plain description, conventional-comment drafts in my voice, PR description notes, summary and verdict.
+Write the report exactly as described in [report.md](report.md): what the PR is trying to do, PR description notes and verdict first, then High/Medium/Low groups with `file:line`, plain description and conventional-comment drafts in my voice.

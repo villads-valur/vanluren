@@ -98,7 +98,7 @@ Per PR, in `$TMPDIR/bork-review/` (`<id>` is the bork issue ID):
 ```
 Review PR #<n> (<url>): <head-branch> → <base-branch>, head commit <sha>.
 
-Follow ~/.claude/skills/review/SKILL.md and the files it links (checks.md, smells.md, spec.md, report.md in the same folder): its checks, finding verification and report format (High/Medium/Low, file:line, plain description, conventional-comment draft, PR description notes, verdict).
+Follow ~/.claude/skills/review/SKILL.md and the files it links (checks.md, smells.md, spec.md, report.md in the same folder): its checks, finding verification and report format. The report must open with one or two plain sentences on what the PR is trying to do, then the PR description notes and the verdict, and only then the findings (High/Medium/Low, file:line, plain description, conventional-comment draft). Write it in plain, short sentences with no em-dashes or semicolons.
 
 - Diff: `gh pr diff <n>` or `git diff origin/<base>...<sha>`
 - PR description and linked issues: `gh pr view <n>`. Bork issue: `bork issue show <id>`

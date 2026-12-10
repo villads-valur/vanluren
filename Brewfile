@@ -29,6 +29,7 @@ cask "gcloud-cli"
 
 # Apps
 cask "ghostty"
+cask "rex-app"
 cask "orbstack"
 cask "font-jetbrains-mono-nerd-font"
 cask "claude-code"

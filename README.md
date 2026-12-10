@@ -7,6 +7,7 @@ Personal dotfiles focused on a fast terminal + Neovim workflow.
 - `zsh/` - Zsh config (aliases, functions, variables, plugins, `p10k`)
 - `nvim/` - Neovim config (LazyVim-based). See `nvim/README.md`
 - `ghostty/` - Ghostty terminal config
+- `rex/` - Rex terminal multiplexer keys (`init.lua`) and themes. Rex keeps themes and fonts in app settings, so run `rex/apply-settings.sh` once with Rex open and Remote Control on (Settings > General)
 - `lazygit/` - Lazygit config
 - `tuicr/` - tuicr (terminal code review) config
 - `claude/` - Claude Code rules, skills and settings. See `claude/README.md`

@@ -85,6 +85,7 @@ fi
 echo "==> Config links"
 link "$DOTFILES/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/ghostty" "$HOME/.config/ghostty"
+link "$DOTFILES/rex/init.lua" "$HOME/.config/rex/init.lua"
 link "$DOTFILES/opencode" "$HOME/.config/opencode"
 link "$DOTFILES/tuicr" "$HOME/.config/tuicr"
 link "$DOTFILES/lazygit/config.yml" "$HOME/Library/Application Support/lazygit/config.yml"

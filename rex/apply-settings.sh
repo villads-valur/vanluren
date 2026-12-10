@@ -24,7 +24,7 @@ setting client.setting.themes.light.palette value="Ayu Light"
 setting client.setting.interface.appearance.scheme value=auto
 
 setting client.setting.terminal.typography.font value="SFMono Nerd Font"
-setting client.setting.terminal.typography.size value=15
+setting client.setting.terminal.typography.size value=14
 setting client.setting.terminal.cursor.style value=bar
 setting client.setting.terminal.cursor.blink value=off
 setting client.setting.terminal.selection.copy_on_select value=true

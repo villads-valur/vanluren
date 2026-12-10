@@ -29,4 +29,9 @@ setting client.setting.terminal.cursor.style value=bar
 setting client.setting.terminal.cursor.blink value=off
 setting client.setting.terminal.selection.copy_on_select value=true
 
+setting client.setting.interface.pane_padding.horizontal value=4
+setting client.setting.interface.pane_padding.vertical value=4
+# Percent, same as ghostty's unfocused-split-opacity = 0.75
+setting client.setting.interface.inactive_panes.content_opacity value=75
+
 echo "Applied Rex settings to $CLIENT"

@@ -120,6 +120,10 @@ for skill in "$DOTFILES"/claude/skills/*/; do
   link "${skill%/}" "$HOME/.claude/skills/$(basename "$skill")"
 done
 
+echo "==> Rex agent skill"
+# Installs the rex skill and session hook for the agents it finds (Claude Code, Codex, OpenCode)
+rex skill setup
+
 echo "==> Claude dream (daily)"
 "$DOTFILES/claude/skills/dream/install-launchd.sh"
 

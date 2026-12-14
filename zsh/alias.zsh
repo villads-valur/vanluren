@@ -36,6 +36,7 @@ alias k="kubectl"
 
 # Utility
 alias hg='history | grep'
+alias kill-node="pkill -x node" # dev servers, MCP and language servers restart on demand
 
 # lazygit
 alias lg="lazygit"

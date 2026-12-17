@@ -89,7 +89,7 @@ When done, report what you fixed (`file:line` + one line each), the questions yo
    ```bash
    tuicr review add --session <slug> --username Claude --type <type> \
      --target-file <path> --line <n> [--end-line <m>] [--side new|old] \
-     "[Clanker] <comment>"
+     "<comment>"
    ```
 
    - `--type` is one of my four types: `question`, `nit`, `issue`, `suggestion`. tuicr adds the `type:` prefix when the review is submitted, so don't write it in the text. For a blocker, use `issue` and start the text with `(blocking)`. Other labels (`todo`, `praise`) go untyped (leave out `--type`) with the label written in the text

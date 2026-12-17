@@ -70,7 +70,6 @@ The `deslop` skill runs this check on a draft, file or PR description and rewrit
 - Point to what already exists: "this exists in the X lib"
 - Light humour is fine: "Nit: does this comment spark joy ✨"
 - Summaries: praise first, then the one thing to sort out. "AWC 🚀" when approving with comments
-- Prefix AI-found issues with `[Clanker]`
 
 ## PR descriptions, tickets and commits
 

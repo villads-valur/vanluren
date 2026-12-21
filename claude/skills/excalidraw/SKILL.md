@@ -48,4 +48,4 @@ Render the output and `Read` the PNG. Check that it is accurate, that nothing ov
 
 If something is off, tell the same subagent what and where with `SendMessage`, then render again. At most three rounds, then tell me what is still off.
 
-Finish with the absolute paths to the `.excalidraw` and the PNG, and a line on what the diagram shows or what changed.
+Finish by removing the `<slug>-spec.json` the subagent left next to the output, then give the absolute paths to the `.excalidraw` and the PNG, and a line on what the diagram shows or what changed.

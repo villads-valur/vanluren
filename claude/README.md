@@ -52,6 +52,7 @@ claude/
 │   ├── stacking-pr/
 │   ├── tuicr/
 │   ├── post-review/
+│   ├── excalidraw/            # Includes the local render/validate/compile tool
 │   ├── audit-react/
 │   ├── no-use-effect/
 │   ├── react-performance/
@@ -110,6 +111,7 @@ Claude Code merged custom commands into skills, so every skill here is both a `/
 | `stacking-pr`                | Stacked PRs with the `gh stack` extension                  |
 | `tuicr`                      | Review changes in tuicr with an agent, both ways           |
 | `post-review`                | Post a tuicr review to a GitHub PR                         |
+| `excalidraw`                 | Generate, view or edit a local `.excalidraw` diagram, checked from rendered screenshots |
 | `audit-react`                | Structured React / React Native audit                      |
 | `no-use-effect`              | Replacement patterns for `useEffect`                       |
 | `react-performance`          | React performance rule library                             |

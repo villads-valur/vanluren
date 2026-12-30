@@ -2,7 +2,8 @@
 name: review-session
 description: Have a Codex or Claude reviewer review this bork issue's PRs in tmux windows next to this session, then wait for the result, fix the findings and clean up. Use on "review-session", "run a codex review", "have codex check this", "go back and forth with codex"
 argument-hint: "[codex|claude] [pr-number...|all] | done"
-allowed-tools: Read, Edit, Write, Bash(bork issue list:*), Bash(gh pr view:*), Bash(git fetch:*), Bash(git -C:*), Bash(tmux:*), Bash(mkdir:*), Bash(chmod:*), Bash(rm -f:*), Bash(${CLAUDE_SKILL_DIR}/wait-for-report.sh:*)---
+allowed-tools: Read, Edit, Write, Bash(bork issue list:*), Bash(gh pr view:*), Bash(git fetch:*), Bash(git -C:*), Bash(tmux:*), Bash(mkdir:*), Bash(rm -f:*), Bash(${CLAUDE_SKILL_DIR}/wait-for-report.sh:*)
+---
 
 # Review Session
 
@@ -12,7 +13,7 @@ launch reviewers → wait for their reports → triage → fix → report to me 
 
 The goal is to catch the problems that matter before merge, not to make the PR bulletproof against every edge case. Keep it to two rounds at most (the first review plus one follow-up that only checks the fixes). After that, anything left goes to me instead of into another round. Only fix realistic findings (see "Review Loops" in `~/.claude/rules/workflow.md`).
 
-The reviewer runs in a separate tmux window of this session (one session per bork issue) in yolo mode, so it never stops for approvals. It can technically write, so its prompt is what keeps it read-only. It writes its findings to a report file, and that file is how you get the result back. Nothing is posted to GitHub.
+The reviewer runs in a separate tmux window of this session (one session per bork issue) in yolo mode with full access, so it can run tests and never stops for approvals. Its prompt is what keeps it from changing the code, so you check for stray edits afterwards (step 6). It writes its findings to a report file, and that file is how you get the result back. Nothing is posted to GitHub.
 
 ## Context
 
@@ -30,7 +31,6 @@ The reviewer runs in a separate tmux window of this session (one session per bor
 Per PR, in `$TMPDIR/bork-review/` (`<id>` is the bork issue ID):
 
 - `<id>-pr-<n>.md`: reviewer prompt
-- `<id>-pr-<n>.sh`: launcher
 - `<id>-pr-<n>-report.md`: the reviewer's findings (written by the reviewer, read by you)
 - `<id>-pr-<n>-report.md.exit`: the reviewer's exit code (written by the launcher when the agent quits)
 
@@ -51,18 +51,19 @@ Per PR, in `$TMPDIR/bork-review/` (`<id>` is the bork issue ID):
 
 3. **Prepare** each PR:
    - `git -C <worktree> fetch origin <headRefName> <baseRefName>`
-   - `mkdir -p "$TMPDIR/bork-review"` and delete any old report for this PR
+   - `mkdir -p "$TMPDIR/bork-review"` and delete any old report and `.exit` file for this PR
    - Write the reviewer prompt (below) to the prompt file, filling in every `<placeholder>`
+   - `<intent>` is one to three sentences from the issue, the plan and what I told you: what the PR should achieve, plus trade-offs I already decided on. Leave out your own opinion of the code and the spots you're unsure about, so the review stays independent
+   - Note `git -C <worktree> status --short` and `git -C <worktree> rev-parse HEAD`, to compare in step 6
 
 4. **Launch** a detached window per PR. If a window with the same name already exists, ask before replacing it.
-   - codex only: each bork project folder (the container, not the worktree) is trusted in `~/.codex/config.toml`, which covers every worktree in it. Don't pass any `-c` overrides to `codex`: any override brings the "Trust this folder?" prompt back
-   - Write the launcher and `chmod +x` it:
-     - codex: `codex --dangerously-bypass-approvals-and-sandbox "$(cat <prompt-file>)"`
-     - claude: `claude --dangerously-skip-permissions -n "review PR #<n>" "$(cat <prompt-file>)"`
-     - After the agent command, write its exit code to `<report-file>.exit` (`echo "$?" > ...`), so the wait step can tell a crash from a slow review
-     - End it with `exec "$SHELL"` so the window stays open for me to read after the agent exits
-   - `tmux new-window -d -n review-<agent>-<n> -c <worktree> <launcher>`
-   - Check the pane once (`tmux capture-pane -p -t <session>:review-<agent>-<n>`). If Codex shows an "Update available" prompt, skip it with `tmux send-keys -t <session>:review-<agent>-<n> Escape`. If it shows a folder-trust prompt, the project is new: tell me, so I can add its container to `~/.codex/config.toml` (`[projects."<container>"]` with `trust_level = "trusted"`)
+
+   ```bash
+   tmux new-window -d -n review-<agent>-<n> -c <worktree> "'${CLAUDE_SKILL_DIR}/launch-reviewer.sh' <agent> '<prompt-file>' '<report-file>'"
+   ```
+
+   - Codex runs as `codex exec`, which prints its progress in the window and never asks anything. Don't start the interactive `codex` instead, as it can sit on a prompt forever
+   - Check the pane once (`tmux capture-pane -p -t <session>:review-<agent>-<n>`) to see that it started
 
 5. **Wait for the report.** For each window, run with Bash `run_in_background: true`:
 
@@ -70,10 +71,11 @@ Per PR, in `$TMPDIR/bork-review/` (`<id>` is the bork issue ID):
    ${CLAUDE_SKILL_DIR}/wait-for-report.sh <session> review-<agent>-<n> "$TMPDIR/bork-review/<id>-pr-<n>-report.md"
    ```
 
-   It exits with `DONE: ...` once the report exists, or `FAILED: ...` if the reviewer exits or its window closes without one. Tell me in one line that the review is running and which window to watch, then keep working or end the turn. You'll be notified when it exits, so don't poll it, and never `sleep` in the foreground.
+   It exits with `DONE: ...` once the report exists, `FAILED: ...` if the reviewer exits or its window closes without one, or `STALLED: ...` with the last lines if the window hasn't changed for 3 minutes. Tell me in one line that the review is running and which window to watch, then keep working or end the turn. You'll be notified when it exits, so don't poll it, and never `sleep` in the foreground.
    - On `FAILED`: capture the pane, tell me what happened, and ask whether to relaunch
+   - On `STALLED`: read the last lines. If it's thinking or running a slow command such as a test suite, run the wait script again without telling me. If it's waiting on a prompt, tell me right away what it asks. Never accept a trust prompt for me, and never report a review as running or done when it's stuck
 
-6. **Triage** each report as soon as it's ready. The reviewer can be wrong, so check every finding against the code yourself before acting:
+6. **Triage** each report as soon as it's ready. First compare `git -C <worktree> status --short` and `HEAD` with step 3. Any change you didn't make yourself came from the reviewer: show it to me before keeping or reverting it. The reviewer can be wrong, so check every finding against the code yourself before acting:
    - **Agree**: the problem is real and the fix is clear
    - **Disagree**: it's wrong, doesn't apply here, or the scenario can't realistically happen with the real callers and inputs (say why in one line)
    - **Unsure / my call**: it needs a product decision, changes behaviour, or the fix has trade-offs
@@ -98,6 +100,9 @@ Per PR, in `$TMPDIR/bork-review/` (`<id>` is the bork issue ID):
 ```
 Review PR #<n> (<url>): <head-branch> → <base-branch>, head commit <sha>.
 
+What it should achieve: <intent>
+Challenge whether the code really does this, and does it in a simple way. Don't argue with the goal itself or with trade-offs listed as decided, unless they cause a High finding.
+
 Follow ~/.claude/skills/review/SKILL.md and the files it links (checks.md, smells.md, spec.md, report.md in the same folder): its checks, finding verification and report format. The report must open with one or two plain sentences on what the PR is trying to do, then the PR description notes and the verdict, and only then the findings (High/Medium/Low, file:line, plain description, conventional-comment draft). Write it in plain, short sentences with no em-dashes or semicolons.
 
 - Diff: `gh pr diff <n>` or `git diff origin/<base>...<sha>`
@@ -106,7 +111,7 @@ Follow ~/.claude/skills/review/SKILL.md and the files it links (checks.md, smell
 
 Focus on what matters: bugs that can realistically happen, security, data loss, and missing required behaviour. Every finding needs a concrete failure scenario that's reachable with the real callers and inputs. Drop unrealistic edge cases and theoretical what-ifs rather than listing them. A short report is fine, and "nothing High or Medium" is a valid result.
 
-Read-only: don't edit files in the repo, check out branches, commit, push or post to GitHub.
+You have full access so you can run tests, typecheck and lint to prove a finding. Don't use it to change anything: don't edit files in the repo, check out branches, commit, push or post to GitHub. Put scratch files in a new `mktemp -d` folder.
 
 When the review is complete, write the full report to <report-file>.tmp and then rename it to <report-file> (`mv`), so it appears in one go. Another agent is waiting for that file to fix the findings. Also print a short summary here.
 ```

@@ -2,7 +2,8 @@
 name: drive-agents
 description: Drive other bork agents from an orchestrator session - find their tmux window, read what they're doing, send them a prompt, wait until they're done, and write lean /loop prompts. Use when orchestrating sub-issues, "tell 23 to ...", "check on the agents", "pass this to the running agents", or before setting up a /loop that checks on agents
 argument-hint: "[issue-id...]"
-allowed-tools: Read, Bash(bork issue list:*), Bash(bork issue show:*), Bash(tmux:*), Bash(${CLAUDE_SKILL_DIR}/send.sh:*)---
+allowed-tools: Read, Bash(bork issue list:*), Bash(bork issue show:*), Bash(tmux:*), Bash(${CLAUDE_SKILL_DIR}/send.sh:*)
+---
 
 # Drive agents
 

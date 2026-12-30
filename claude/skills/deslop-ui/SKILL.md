@@ -7,17 +7,17 @@ allowed-tools: Read, Grep, Glob, Bash(git diff:*), Bash(git log:*), Bash(git gre
 
 # Deslop UI
 
-UI slop is what an agent adds, or skips, that makes a screen look machine-made: text nobody needs, values that are close enough, colour everywhere. This skill finds it and reports it. It fixes nothing until I approve the findings.
+UI slop is what an agent adds, or skips, that makes a screen look machine-made: text nobody needs, values that are close enough, colour everywhere. This skill finds and reports it, and fixes nothing until I approve.
 
 For slop in prose (PRs, docs, Slack) use `deslop` instead.
 
 ## Rules of the audit
 
-1. **The project's design rules win.** Read them first, in full: `DESIGN.md` or whatever the project uses instead (a design or style guide in the docs, the token or theme file, `AGENTS.md`/`CLAUDE.md`, lint rules about styling). The checks below are defaults. Where the project says otherwise (a brand glow, a pulsing live dot, a middle dot in metadata, a serif for headings), it is a decision, not slop. Don't report it. "DESIGN.md" below means these rules, wherever they live. If the project has none written down, say so at the top of the report, treat the token or theme file as the scale and palette, and expect more under "Rules to decide"
+1. **The project's design rules win.** Read them first, in full: `DESIGN.md`, or what the project has instead (a style guide, the token or theme file, `AGENTS.md`/`CLAUDE.md`, styling lint rules). "DESIGN.md" below means these rules, wherever they live. The checks are defaults, so don't report what the project decided otherwise (a brand glow, a pulsing live dot, a middle dot in metadata, a serif for headings). If nothing is written down, say so at the top of the report and take the scale and palette from the token or theme file
 2. **Report, then stop.** No edits before I approve. Fixes follow the project's normal workflow (worktree, branch, tests)
-3. **Realistic findings only.** Every finding names a file and line, the rule it breaks, and the fix. No "consider", no findings about taste the project hasn't written down. Those go under "Rules to decide"
-4. **Count before you read.** Run the mechanical checks first and report the numbers. They show where the slop is and keep the audit honest
-5. **A check beats a sentence.** When a finding can be caught by matching code, propose a lint rule or test for it as well as the fix
+3. **Realistic findings only.** Every finding names a file and line, the rule it breaks, and the fix. No "consider". Taste the project hasn't written down goes under "Rules to decide"
+4. **Count before you read.** Run the mechanical checks first and report the numbers. They show where the slop is
+5. **Propose a check.** When matching code can catch a finding, propose a lint rule or test as well as the fix
 
 ## Scope
 
@@ -29,7 +29,7 @@ From `$ARGUMENTS`:
 
 UI files are components, screens, style and token files, and translation or copy files. Skip tests and generated code.
 
-The checks apply to any UI stack (web, native, any styling approach). Code in the examples is only an example, so look for the same thing in the project's own syntax.
+The checks apply to any UI stack. Code below is only an example, so look for the same thing in the project's own syntax.
 
 ## The slop list
 
@@ -37,7 +37,7 @@ Look for these first. Most checks below remove some of them:
 
 - Eyebrow text above a title
 - Pulse icons and glowing text
-- Section names that only label what is plainly below them, typically a label over a sheet or dialog's only list ("Options")
+- Section names that only label what is plainly below them ("Options" over a dialog's only list)
 - All caps labels with wide letter-spacing
 - Sparkle icons
 - Separator lines between sections
@@ -52,10 +52,10 @@ Look for these first. Most checks below remove some of them:
 ### 1. Delete the text
 
 - A paragraph, heading or caption that restates what the visual next to it already shows (a chart with a sentence explaining the trend)
-- Supporting text under a title that adds nothing, helper text on a self-explaining control. A subtitle has to say something the title and the options below it don't ("Choose a plan and a billing period." above a plan picker and a period picker)
-- The same thing shown twice on one screen, data as well as copy. Each fact shows once (a "Status" stat next to a status badge, a stat that repeats the page title)
+- A subtitle that says nothing the title and the options below it don't ("Choose a plan and a billing period." above a plan picker and a period picker), helper text on a self-explaining control
+- The same fact shown twice on one screen, in data as well as copy (a "Status" stat next to a status badge, a stat that repeats the page title)
 - A stat with no value yet ("Assignee: None"). Leave it out until there is one
-- A placeholder that repeats its label (label "First name", placeholder "First name"). A placeholder is an example, or empty
+- A placeholder that repeats its label. A placeholder is an example, or empty
 - Symbols standing in for icons or words in copy: arrows, check marks, bullets
 - Names that are poetic or vague where a role fits. A token, variant or component is named for what it does ("hover", "button-pressed"), not how it feels ("quiet", "soft", "whisper")
 
@@ -63,7 +63,7 @@ Look for these first. Most checks below remove some of them:
 
 - Count every font size in use, class-based and inline. Report the list with counts. Anything outside the project's type scale is a finding, and so is a scale with more than about six sizes
 - A second font family anywhere
-- All caps anywhere, section labels included, whether typed or set in CSS (`uppercase`, `text-transform`). Use sentence case, and drop the wide letter-spacing that came with the caps
+- All caps anywhere, section labels included, typed or styled (`uppercase`, `text-transform`). Use sentence case and drop the wide letter-spacing that came with the caps
 - The biggest heading style on a screen with little content
 - Hierarchy made only with size and weight where a quieter colour would do
 - Changing numbers without tabular figures, large headings without tight tracking
@@ -94,7 +94,7 @@ Look for these first. Most checks below remove some of them:
 ### 6. Real data
 
 - Read what the backend allows before judging mocks: schema, validation and limits (name lengths, list sizes, optional fields)
-- Seed data, component previews or showcase screens, screenshots and previews that only show the best case: short names, round numbers, full profiles
+- Seed data, component previews, showcase screens and screenshots that only show the best case: short names, round numbers, full profiles
 - Each list and card against the worst case the backend allows: the longest name, one item, the maximum, empty, a tie, a missing avatar. Report what breaks from reading the layout (no truncation, a fixed width, a row that can't wrap)
 - Counts that read "1 members", old timestamps as "340 days ago"
 
@@ -112,7 +112,7 @@ Only find these. If the project has motion skills installed (`improve-animations
 
 1. **Numbers**: one table of the mechanical counts (font sizes, off-scale values, raw colours, icon sources, sizes and strokes, durations, uppercase styles, sparkle icon imports, placeholders equal to their label)
 2. **Findings**: one table, worst first, with columns: where (`file:line`), check, what, fix. Group repeats of the same finding into one row with a count
-3. **Rules to decide**: things that look like slop but DESIGN.md is silent on. One line each, as a proposed rule with its reason, for me to accept or drop. Accepted rules go into DESIGN.md, so the next agent doesn't repeat it. If the project has no design rules file, offer to start a `DESIGN.md` from the accepted rules
+3. **Rules to decide**: things that look like slop but DESIGN.md is silent on. One line each, as a proposed rule with its reason, for me to accept or drop. Accepted rules go into DESIGN.md so the next agent doesn't repeat them. If there is no such file, offer to start one
 4. **Checks worth automating**: findings a lint rule or test would catch
 
 Then stop and ask which findings to fix.

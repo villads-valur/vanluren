@@ -13,7 +13,7 @@ For slop in prose (PRs, docs, Slack) use `deslop` instead.
 
 ## Rules of the audit
 
-1. **The project's DESIGN.md wins.** Read it first, in full (also `AGENTS.md`/`CLAUDE.md` and any lint rules about styling). The checks below are defaults. Where DESIGN.md says otherwise (a brand glow, a pulsing live dot, a middle dot in metadata, an uppercase section label), it is a decision, not slop. Don't report it
+1. **The project's DESIGN.md wins.** Read it first, in full (also `AGENTS.md`/`CLAUDE.md` and any lint rules about styling). The checks below are defaults. Where DESIGN.md says otherwise (a brand glow, a pulsing live dot, a middle dot in metadata, a serif for headings), it is a decision, not slop. Don't report it
 2. **Report, then stop.** No edits before I approve. Fixes follow the project's normal workflow (worktree, branch, tests)
 3. **Realistic findings only.** Every finding names a file and line, the rule it breaks, and the fix. No "consider", no findings about taste the project hasn't written down. Those go under "Rules to decide"
 4. **Count before you read.** Run the mechanical checks first and report the numbers. They show where the slop is and keep the audit honest
@@ -35,7 +35,9 @@ Look for these first. Most checks below remove some of them:
 
 - Eyebrow text above a title
 - Pulse icons and glowing text
-- Section names that only label what is plainly below them
+- Section names that only label what is plainly below them, typically a label over a sheet's only list ("Options", "Formats")
+- All caps labels with wide letter-spacing
+- Sparkle icons
 - Separator lines between sections
 - A second typeface, serif mixed with sans
 - Emojis in UI copy
@@ -48,8 +50,10 @@ Look for these first. Most checks below remove some of them:
 ### 1. Delete the text
 
 - A paragraph, heading or caption that restates what the visual next to it already shows (a chart with a sentence explaining the trend)
-- Supporting text under a title that adds nothing, helper text on a self-explaining control
-- The same thing named twice on one screen
+- Supporting text under a title that adds nothing, helper text on a self-explaining control. A sheet's subtitle has to say something its title and options don't ("Pick players and a format." on a sheet that already shows both)
+- The same thing shown twice on one screen, data as well as copy. Each fact shows once (a "Winner" stat next to standings that already mark the winner)
+- A stat with no value yet ("Winner: None"). Leave it out until there is one
+- A placeholder that repeats its label (label "First name", placeholder "First name"). A placeholder is an example, or empty
 - Symbols standing in for icons or words in copy: arrows, check marks, bullets
 - Names that are poetic or vague where a role fits. A token, variant or component is named for what it does ("hover", "button-pressed"), not how it feels ("quiet", "soft", "whisper")
 
@@ -57,6 +61,7 @@ Look for these first. Most checks below remove some of them:
 
 - Count every font size in use, class-based and inline. Report the list with counts. Anything outside the project's type scale is a finding, and so is a scale with more than about six sizes
 - A second font family anywhere
+- All caps anywhere, section labels included, whether typed or set in CSS (`uppercase`, `text-transform`). Use sentence case, and drop the wide letter-spacing that came with the caps
 - The biggest heading style on a screen with little content
 - Hierarchy made only with size and weight where a quieter colour would do
 - Changing numbers without tabular figures, large headings without tight tracking
@@ -72,6 +77,7 @@ Look for these first. Most checks below remove some of them:
 
 - List what each accent colour is used for. One colour, one meaning. An accent on something that isn't an action or a state is a finding
 - Count accents per screen against the limit in DESIGN.md
+- More than one filled primary button on a screen. The other actions use a quieter variant
 - Colours outside the palette: raw hex or rgba, palette tokens that DESIGN.md doesn't define
 - Neutrals without levels: text faded with ad hoc opacity instead of the next neutral step. The fix is one step down when something shouts, one step up when it's hard to read
 - A palette colour with no use anywhere is a finding against DESIGN.md itself
@@ -80,6 +86,7 @@ Look for these first. Most checks below remove some of them:
 
 - Every icon source in the project: packages, hand-drawn SVG components, emoji and text glyphs used as icons. More than one set is a finding, apart from the custom icons DESIGN.md allows
 - Count icon sizes and stroke widths. Each should come from a short list
+- An icon that doesn't show what the thing is. No sparkles (a sparkles icon on a GIF option)
 - An icon larger than the text it sits next to, an icon-only button with a touch target under 44 points
 
 ### 6. Real data
@@ -101,7 +108,7 @@ Only find these. If the project has motion skills installed (`improve-animations
 
 ## Report
 
-1. **Numbers**: one table of the mechanical counts (font sizes, off-scale values, raw colours, icon sources, sizes and strokes, durations)
+1. **Numbers**: one table of the mechanical counts (font sizes, off-scale values, raw colours, icon sources, sizes and strokes, durations, uppercase styles, sparkle icon imports, placeholders equal to their label)
 2. **Findings**: one table, worst first, with columns: where (`file:line`), check, what, fix. Group repeats of the same finding into one row with a count
 3. **Rules to decide**: things that look like slop but DESIGN.md is silent on. One line each, as a proposed rule with its reason, for me to accept or drop. Accepted rules go into DESIGN.md, so the next agent doesn't repeat it
 4. **Checks worth automating**: findings a lint rule or test would catch

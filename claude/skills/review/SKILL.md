@@ -51,6 +51,11 @@ Read and apply each of these files (next to this SKILL.md) before judging the co
 - [spec.md](spec.md): spec checks and PR description quality
 - [examples.md](examples.md): before/after examples for the code-quality checks
 
+**React and React Native**: if the change has significant React code, also run the `audit-react` skill on those files. Verify its findings as in step 4 and put them in the same report (`CRITICAL`/`HIGH` → High, `MEDIUM` → Medium, the rest → Low), without its action list.
+
+- Significant: a new component, screen or hook, changed state, effects, data fetching or list rendering, or about 50+ changed lines of component code
+- Not significant: only copy, styling, renames, types, tests or moved files. Skip the audit and say so
+
 ## 4. Verify each finding
 
 Aim for the few findings that matter, not an exhaustive list. A short review I act on beats a long one I skim, and every finding costs a fix-and-re-review round (capped at two, see "Review Loops" in `~/.claude/rules/workflow.md`). Before reporting a finding:

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Condense Claude Code transcripts changed since the last dream into one digest.
 # Usage: extract.sh [--days N] [--out FILE]
-# Without --days, reads sessions newer than $DREAMS/.last-run (fallback: 1 day).
+# Without --days, reads what was written since $DREAMS/.last-run (fallback: sessions from the last day).
 set -euo pipefail
 
 DREAMS="${DREAMS_DIR:-$HOME/.claude/dreams}"
@@ -25,10 +25,13 @@ mkdir -p "$(dirname "$OUT")"
 PERSONAL_ROOTS="$HOME/code/personal"
 [ -f "$DREAMS/personal-roots" ] && PERSONAL_ROOTS="$(grep -v '^#' "$DREAMS/personal-roots" | sed '/^$/d')"
 
+# Entries older than SINCE are skipped, so a session open for weeks isn't counted again every run
+SINCE=""
 if [ -n "$DAYS" ]; then
   FIND_AGE=(-mtime "-$DAYS")
 elif [ -f "$DREAMS/.last-run" ]; then
   FIND_AGE=(-newer "$DREAMS/.last-run")
+  SINCE=$(date -u -r "$(stat -f %m "$DREAMS/.last-run")" +%FT%T)
 else
   FIND_AGE=(-mtime -1)
 fi
@@ -51,12 +54,8 @@ map(select(.isSidechain != true)) as $recs
 | ($recs | map(.gitBranch // empty) | map(select(. != "" and . != "HEAD")) | last // "-") as $branch
 | ($recs | map(.timestamp // empty) | first // "?") as $start
 | ($personal | split("\n") | map(select(. != "")) | any(. as $root | $cwd | startswith($root))) as $isPersonal
-| [
-    "## \(if $isPersonal then "personal" else "work" end) · \($cwd | sub("^" + $home; "~")) · \($title | oneline(80))",
-    "session `\($session)` · branch `\($branch)` · started \($start[:16])",
-    "",
-    ( $recs[]
-      | select(.type == "user")
+| [ $recs[]
+      | select(.type == "user" and ($since == "" or (.timestamp // "") >= $since))
       | . as $rec
       | if (.message.content | type) == "string" then
           if (.promptSource == "typed" or .promptSource == "suggestion_accepted") then
@@ -82,23 +81,30 @@ map(select(.isSidechain != true)) as $recs
                 else empty end
             else empty end
         end
-    ),
+  ] as $events
+| if $since != "" and ($events | length) == 0 then empty else [
+    "## \(if $isPersonal then "personal" else "work" end) · \($cwd | sub("^" + $home; "~")) · \($title | oneline(80))",
+    "session `\($session)` · branch `\($branch)` · started \($start[:16])",
+    "",
+    $events[],
     "",
     "tools: \($tools | [.[].name] | group_by(.) | map("\(.[0])×\(length)") | join(", "))",
     ""
   ]
-| join("\n")
+| join("\n") end
 EOF
+
+DIGEST=$(for f in $SESSIONS; do
+  jq -rs --arg session "$(basename "$f" .jsonl)" --arg home "$HOME" --arg personal "$PERSONAL_ROOTS" --arg since "$SINCE" "$JQ" "$f" 2>/dev/null \
+    || echo "## ? · $f (could not parse)"
+done)
 
 {
   echo "# Dream digest $(date +%F)"
   echo
-  echo "Window: ${DAYS:+last $DAYS days}${DAYS:-since last run}. Sessions: $(printf '%s\n' "$SESSIONS" | sed '/^$/d' | wc -l | tr -d ' ')"
+  echo "Window: ${DAYS:+last $DAYS days}${DAYS:-since last run}. Sessions: $(printf '%s\n' "$DIGEST" | grep -c '^## ' || true)"
   echo
-  for f in $SESSIONS; do
-    jq -rs --arg session "$(basename "$f" .jsonl)" --arg home "$HOME" --arg personal "$PERSONAL_ROOTS" "$JQ" "$f" 2>/dev/null \
-      || echo "## ? · $f (could not parse)"
-  done
+  printf '%s\n' "$DIGEST"
 } > "$OUT"
 
 echo "$OUT"

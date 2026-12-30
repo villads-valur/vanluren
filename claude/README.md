@@ -44,7 +44,7 @@ claude/
 │   ├── deslop/                # Rewrites text in my voice (see rules/writing-style.md)
 │   ├── code-simplifier/
 │   ├── handoff/
-│   ├── land/
+│   ├── merge-ready/
 │   ├── drive-agents/          # Driving other agents' tmux windows, waiting, /loop prompts
 │   ├── dream/                 # Daily transcript review (launchd)
 │   ├── worktree/              # Includes planning + decisions templates
@@ -104,7 +104,7 @@ Claude Code merged custom commands into skills, so every skill here is both a `/
 | `deslop`                     | Rewrite text in my voice: no slop, semicolons or em-dashes |
 | `code-simplifier`            | Simplify recently changed code without changing behaviour  |
 | `handoff`                    | Save the session to `planning.md` for `/compact`, a new session or a bork sub-issue (manual only) |
-| `land`                       | "Ready to merge?" check, and tidy-up after I merge (pull `main/`, move the bork issue to done) |
+| `merge-ready`                | Get a PR ready to merge (sync from main, conflicts, review threads, CI), check if it is, and tidy up after I merge |
 | `dream`                      | Daily review of my transcripts into a report of proposed rule/skill/settings/memory changes, and `/dream apply` walks me through it (manual only, runs via launchd) |
 | `ticket`                     | Write a ticket in my Goal / Context / Acceptance criteria format |
 | `worktree`                   | Create a bork worktree with `planning.md` + decisions file |

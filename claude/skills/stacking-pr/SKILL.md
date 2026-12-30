@@ -62,11 +62,15 @@ git config remote.pushDefault origin     # if multiple remotes exist (skips remo
 7. **Plan your stack layers by dependency order before writing code.** Foundational changes (models, APIs, shared utilities) go in lower branches, and dependent changes (UI, consumers) go in higher branches. Think through the dependency chain before running `gh stack init`.
 8. **Use standard `git add` and `git commit` for staging and committing.** This gives you full control over which changes go into each branch. The `-Am` shortcut is available but should not be the default approach—stacked PRs are most effective when each branch contains a deliberate, logical set of changes.
 9. **Navigate down the stack when you need to change a lower layer.** If you're working on a frontend branch and realize you need API changes, don't hack around it at the current layer. Navigate to the appropriate branch (`gh stack down`, `gh stack checkout`, or `gh stack bottom`), make and commit the changes there, run `gh stack rebase --upstack`, then navigate back up to continue.
+10. **Push with plain `git push` and link the PRs afterwards.** I never force push, and `gh stack push`, `submit` and `sync` do. Push each branch with `git push -u origin <branch>`, open each PR with `gh pr create --base <branch below>`, then run `gh stack link <bottom-pr> <next-pr> ...` with PR numbers, not branch names (branch names get pushed). To add a PR on top later: `gh stack link <stack-number> <pr>`. Update a pushed stack by merging each lower branch into the one above it. This overrides the workflows below.
+    - When only the lower PRs are merged, GitHub rebases and force pushes the next branch itself. `git fetch` and compare before touching it, and never push the old local branch over it
+    - If the next PR is green but can't be merged in the UI, offer `gh stack unstack` (ask first, it changes the stack on GitHub)
 
 **Never do any of the following — each triggers an interactive prompt or TUI that will hang:**
 
 - ❌ `gh stack view` or `gh stack view --short` — always use `gh stack view --json`
 - ❌ `gh stack submit` without `--auto` — always use `gh stack submit --auto`
+- ❌ `gh stack submit`, `push`, `sync` or `rebase` on pushed branches, as they rewrite or force push them
 - ❌ `gh stack init` without branch arguments — always provide branch names
 - ❌ `gh stack add` without a branch name — always provide a branch name
 - ❌ `gh stack checkout` without an argument — always provide a PR number or branch name
@@ -150,6 +154,8 @@ Small, incidental fixes (e.g., fixing a typo you noticed) can go in the current 
 | Push to specific remote | `gh stack push --remote origin` |
 | Push branches + create PRs | `gh stack submit --auto` |
 | Create PRs as drafts | `gh stack submit --auto --draft` |
+| Link existing PRs into a stack, nothing pushed | `gh stack link 41 42 43` |
+| Add a PR to the top of a stack | `gh stack link <stack-number> 44` |
 | Sync (fetch, rebase, push) | `gh stack sync` |
 | Sync with specific remote | `gh stack sync --remote origin` |
 | Rebase entire stack | `gh stack rebase` |

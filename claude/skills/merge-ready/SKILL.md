@@ -22,7 +22,7 @@ Work in the issue's worktree (`git -C <worktree>` if you're in the bork containe
 
 ## sync
 
-Asking for this mode is the approval to push to the PR and to reply on its review threads.
+If I ask for this, you can push to the PR and reply on its review threads without asking again.
 
 1. `git fetch origin`, then merge `origin/main` (or the PR's base branch) into the branch, never rebase. Resolve conflicts and run lint, typecheck and the tests for what changed
 2. If the PR is in a merge queue, stop and tell me instead of pushing. Otherwise push (plain push, never force)

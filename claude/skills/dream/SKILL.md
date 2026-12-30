@@ -23,7 +23,7 @@ My rules, skills, `CLAUDE.md` and `settings.json` are symlinks into a **public**
 - `dotfiles`: a generic change to those files. It must make sense without the session it came from: no employer, client, colleague or customer names, no internal URLs, repo/service names, ticket IDs, hostnames, paths under work projects, and no quotes from work sessions. If it can't be phrased generically, it isn't `dotfiles`
 - `local`: anything specific to one project. Goes to that project's `CLAUDE.local.md` (in the project root, untracked) or its memory folder `~/.claude/projects/<project-dir>/memory/`. Never to the symlinked paths above
 - `memory`: tidying an existing memory folder (merge, fix, delete). Local by nature
-- `tool`: the cause is in a tool I maintain myself (e.g. bork). Fix it there with an issue in that project, instead of adding a rule, skill or hook here that works around it
+- `tool`: the cause is in a tool I maintain myself (e.g. bork). Fix it there, don't work around it here with a rule, skill or hook
 
 A finding seen **only** in `work` sessions is `local` or `memory`, never `dotfiles`, unless the same pattern also shows up in a `personal` session. Work sessions can contain customer data: never copy their content into the report beyond what a finding needs, and never more than a short paraphrase.
 
@@ -48,26 +48,26 @@ The one exception is `writing` findings (below): how I want text written is abou
 4. **Output the report** in the format below. At most 10 findings, ranked by how much friction they'd remove. Write `nothing worth changing` rather than padding. Don't change any file in `run`
    - Headless (the daily `run.sh`, which has no write access): your final message is the report and nothing else. `run.sh` saves it to `<date>/report.md` next to the digest
    - Interactive: write it to `<date>/report.md` next to the digest and print the path and finding count
-5. **Backlog**: count the `- Status: open` lines across all reports. Above 20, add at most 3 new findings, and start the report with an "Apply first" list of the 5 open ones that would remove the most friction (date, number, one line why)
+5. **Backlog**: count the `- Status: open` lines across all reports. Above 20, add at most 3 new findings and open the report with "Apply first": the 5 open ones that would help most (date, number, one line why)
 
 ### Explaining a finding
 
-I read these days later, with no memory of the sessions. Every finding has to make sense by itself, in plain words, before I see a diff:
+I read these days later and don't remember the sessions, so each finding has to make sense without the diff. Plain words, one or two short sentences each:
 
-- **Problem**: what happens today, told as a small story. Say what the skill, hook or file does before saying what's wrong with it
+- **Problem**: what happens today. Say what the skill, hook or file does before what's wrong with it
 - **Why fix it**: what it costs me, and how often
-- **Fix**: what will be different for me afterwards, then how it's done
-- **Catch**: what gets worse or could go wrong. Leave it out if there's nothing
+- **Fix**: what will be different for me, then how
+- **Catch**: what gets worse, if anything
 
-One or two short sentences each. No finding numbers, function names or rule names in place of an explanation.
+Don't use finding numbers, function names or rule names as the explanation.
 
 Bad: "The guard blocks rename-then-push (20 ×). Treat a named branch as an explicit refspec."
 
 Good:
 
-- Problem: a hook checks every shell command and blocks pushes from branches with an internal name. Agents rename the branch and push in one command, but the hook looks before the rename has happened, so it blocks them for following the rule
-- Why fix it: it happened in 20 sessions, and each time the agent had to start over
-- Fix: renaming and pushing in one command works. The hook checks the new name instead of the old one
+- Problem: a hook blocks pushes from branches with an internal name. Agents rename the branch and push in one command, but the hook checks before the rename has happened, so it blocks them anyway
+- Why fix it: it happened in 20 sessions, and the agent had to retry each time
+- Fix: renaming and pushing in one command works, because the hook checks the new name
 
 ### Report format
 
@@ -96,8 +96,8 @@ Good:
 
 ## apply
 
-1. With a date, open that report. Without one, collect the `Status: open` findings from all reports (`grep -n '^- Status: open' ~/.claude/dreams/*/report*.md`). Close the ones a later report calls superseded or covered, after showing me the list. Then take the latest report's "Apply first" list, then the rest newest first, at most 10 per sitting. Check each diff against the current file, as older ones may no longer fit
-2. Go through them in small batches (at most 4). First explain each one as Problem / Why fix it / Fix / Catch (see "Explaining a finding"), and rewrite older findings that aren't written that way. Show the diff only if I ask or the exact wording is what I'm deciding on. Then ask accept / edit / reject / skip (AskUserQuestion, where each question says what the problem is and what will change). Write the answer back to `Status:` (`accepted`, `rejected: <reason>`, `skipped`)
+1. With a date, open that report. Without one, collect the `Status: open` findings from all reports (`grep -n '^- Status: open' ~/.claude/dreams/*/report*.md`). Show me the ones a later report calls superseded or covered, then close them. Take the latest "Apply first" list, then the rest newest first, at most 10 per sitting. Check that each diff still fits the current file
+2. Go through them at most 4 at a time. Explain each one as in "Explaining a finding", also older ones written differently. Show the diff only if I ask or if I'm deciding on the exact wording. Then ask accept / edit / reject / skip (AskUserQuestion, where each question says what the problem is and what will change). Write the answer back to `Status:` (`accepted`, `rejected: <reason>`, `skipped`)
 3. Apply accepted ones:
    - `memory` and `local`: edit the files directly
    - `tool`: start an issue in that project (`bork issue start "Title" --project <name> --prompt "..."`) with the problem, the evidence and the wanted result

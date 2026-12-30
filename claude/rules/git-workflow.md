@@ -15,7 +15,7 @@
 - If I say "rebase" on a pushed branch, merge main instead and say so in one line (I usually mean "update the branch")
 - I sometimes use "Update branch" on GitHub, so fetch before working on a pushed branch
 - I squash & merge PRs in the GitHub UI so the merge queue runs. Never merge to main from the CLI
-- PRs that build on each other are a `gh stack` stack (the `stacking-pr` skill), not PRs with their base pointed at each other. When you report on a stack, say whether it is a gh stack, so I don't have to ask
+- Stack PRs that build on each other with `gh stack` (the `stacking-pr` skill), don't just point their bases at each other. Say whether it's a gh stack when you report on one
 
 ## Worktrees (bork)
 
@@ -29,7 +29,7 @@ A project is a container dir with `main/` plus sibling `{issue-id}-{slug}/` work
 2. **Work inside the worktree**: all issue changes happen in `{issue-id}-{slug}/`, never in the container. `main/` is only for hotfixes and small fix branches
 3. **Context**: read `.claude/planning.md` in the worktree if it exists, and the linked Linear/GitHub issue including comments
 4. **After opening a PR**: `bork integration attach-pr <pr-number>` (inside an agent session the issue ID comes from `BORK_ISSUE_ID`)
-5. **When you report done**: list the finishing steps and how each ended (pre-review, PR number, review-session rounds, CI), and name any you skipped, so I don't have to ask
+5. **When you report done**: say how each finishing step ended (pre-review, PR number, review-session rounds, CI) and which you skipped
 
 ## Bork IDs are internal
 

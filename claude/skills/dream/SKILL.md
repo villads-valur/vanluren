@@ -12,7 +12,7 @@ Learn from how I actually used Claude since the last dream, and turn that into c
 - Dreams dir: `~/.claude/dreams/` (`<date>/digest.md`, `<date>/report.md`). Not in any repo, keep it that way
 - Latest report: !`find ~/.claude/dreams -name 'report*.md' 2>/dev/null | sort | tail -1 | grep . || echo none`
 
-Parse `$ARGUMENTS`: `run` or `apply`. With neither, `apply` if the latest report still has `Status: open` findings, else `run`.
+Parse `$ARGUMENTS`: `run` or `apply`. With neither, `apply` if any report still has `Status: open` findings, else `run`.
 
 Never overwrite a report: if `<date>/report.md` exists, write `report-2.md`, `report-3.md`, ….
 
@@ -47,6 +47,7 @@ The one exception is `writing` findings (below): how I want text written is abou
 4. **Output the report** in the format below. At most 10 findings, ranked by how much friction they'd remove. Write `nothing worth changing` rather than padding. Don't change any file in `run`
    - Headless (the daily `run.sh`, which has no write access): your final message is the report and nothing else. `run.sh` saves it to `<date>/report.md` next to the digest
    - Interactive: write it to `<date>/report.md` next to the digest and print the path and finding count
+5. **Backlog**: count the `- Status: open` lines across all reports. Above 20, add at most 3 new findings, and start the report with an "Apply first" list of the 5 open ones that would remove the most friction (date, number, one line why)
 
 ### Report format
 
@@ -71,7 +72,7 @@ The one exception is `writing` findings (below): how I want text written is abou
 
 ## apply
 
-1. Open the report for the given date, else the latest. Only `Status: open` findings
+1. With a date, open that report. Without one, collect the `Status: open` findings from all reports (`grep -n '^- Status: open' ~/.claude/dreams/*/report*.md`). Close the ones a later report calls superseded or covered, after showing me the list. Then take the latest report's "Apply first" list, then the rest newest first, at most 10 per sitting. Check each diff against the current file, as older ones may no longer fit
 2. Go through them one at a time: show title, evidence and diff, then ask accept / edit / reject / skip (AskUserQuestion, batch up to 4 small ones). Write the answer back to `Status:` (`accepted`, `rejected: <reason>`, `skipped`)
 3. Apply accepted ones:
    - `memory` and `local`: edit the files directly

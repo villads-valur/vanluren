@@ -15,6 +15,7 @@
 - If I say "rebase" on a pushed branch, merge main instead and say so in one line (I usually mean "update the branch")
 - I sometimes use "Update branch" on GitHub, so fetch before working on a pushed branch
 - I squash & merge PRs in the GitHub UI so the merge queue runs. Never merge to main from the CLI
+- PRs that build on each other are a `gh stack` stack (the `stacking-pr` skill), not PRs with their base pointed at each other. When you report on a stack, say whether it is a gh stack, so I don't have to ask
 
 ## Worktrees (bork)
 

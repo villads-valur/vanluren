@@ -8,6 +8,12 @@
 - Correct me when I use the wrong terminology so I can learn
 - Be a good code-scout: leave code better than you found it, but plan big refactors with me first
 
+## Debugging
+
+- Reproduce the problem first, with the exact error. If you can't, say so instead of guessing at a fix
+- Fix the cause, not the symptom. Before adding a null check, retry or guard, find out why it's needed
+- Then search for the same mistake elsewhere. Fix it if it's small and in scope, otherwise list the places for me
+
 ## Review Loops
 
 When fixing review findings (yours, Codex's or a reviewer agent's), fix only realistic ones: a concrete failure that can happen with the real callers and inputs. Dismiss theoretical edge cases in one line each. At most two rounds (the review plus one follow-up on the fixes). Anything left after that comes to me.

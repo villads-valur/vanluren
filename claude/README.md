@@ -40,10 +40,8 @@ claude/
 │   ├── review/
 │   ├── pre-review/
 │   ├── review-session/
-│   ├── cleanup/
 │   ├── deslop/                # Rewrites text in my voice (see rules/writing-style.md)
 │   ├── deslop-ui/             # UI slop audit against the project's DESIGN.md
-│   ├── code-simplifier/
 │   ├── handoff/
 │   ├── merge-ready/
 │   ├── drive-agents/          # Driving other agents' tmux windows, waiting, /loop prompts
@@ -99,12 +97,10 @@ Claude Code merged custom commands into skills, so every skill here is both a `/
 | `commit`                     | Conventional commit from the current changes               |
 | `pr`                         | Open a PR and link it to the bork issue                    |
 | `review`                     | Review a diff, file or PR on two axes: standards and spec  |
-| `pre-review`                 | Run `review` + `/simplify` on a PR before others review it (manual only) |
-| `review-session`             | Open yolo-mode Codex/Claude reviews of the bork issue's PRs in tmux windows, and `done` closes them (manual only) |
-| `cleanup`                    | Remove noise: useless comments, debug code, dead code      |
+| `pre-review`                 | Run `review` + `/simplify` on a PR before others review it |
+| `review-session`             | Open yolo-mode Codex/Claude reviews of the bork issue's PRs in tmux windows, fix the findings, and `done` closes them |
 | `deslop`                     | Rewrite text in my voice: no slop, semicolons or em-dashes |
 | `deslop-ui`                  | Audit a project's UI for slop against its design rules, report before fixing |
-| `code-simplifier`            | Simplify recently changed code without changing behaviour  |
 | `handoff`                    | Save the session to `planning.md` for `/compact`, a new session or a bork sub-issue (manual only) |
 | `merge-ready`                | Get a PR ready to merge (sync from main, conflicts, review threads, CI), check if it is, and tidy up after I merge |
 | `dream`                      | Daily review of my transcripts into a report of proposed rule/skill/settings/memory changes, and `/dream apply` walks me through it (manual only, runs via launchd) |

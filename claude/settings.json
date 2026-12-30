@@ -90,10 +90,6 @@
     "defaultMode": "bypassPermissions"
   },
   "model": "fable",
-  "skillOverrides": {
-    "code-simplifier": "off",
-    "cleanup": "off"
-  },
   "hooks": {
     "Notification": [
       {

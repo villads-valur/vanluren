@@ -45,6 +45,7 @@ The one exception is `writing` findings (below): how I want text written is abou
      - Check the existing bullets first. If one already covers it, propose sharper wording for that bullet (kind `broken-rule`) instead of a new one
      - Any example in the rule is invented and generic. Nothing from the corrected text: no names, products, projects, tickets or phrases from a work session
      - Evidence is the count and the kind of correction ("3 × asked to cut length, in 2 sessions"), plus a short quote only from `personal` sessions
+   Before proposing a new or sharper rule, check if a hook, setting, lint rule or script could enforce it instead. If so, propose that, and remove the written rule if it's no longer needed. A rule is for what needs judgement
 4. **Output the report** in the format below. At most 10 findings, ranked by how much friction they'd remove. Write `nothing worth changing` rather than padding. Don't change any file in `run`
    - Headless (the daily `run.sh`, which has no write access): your final message is the report and nothing else. `run.sh` saves it to `<date>/report.md` next to the digest
    - Interactive: write it to `<date>/report.md` next to the digest and print the path and finding count

@@ -18,6 +18,13 @@ Usual stack: TypeScript, NestJS/Express, React/React Native, TypeORM/Prisma/Driz
 - Descriptive names in non-trivial lambdas (`item`, `folder`, `doc`), but `.map((f) => f.id)` is fine
 - Early returns over deep nesting
 
+## TypeScript
+
+- No `any` or `as` casts. Type outside data as `unknown` and validate it where it comes in
+- Model variants as a discriminated union (`{ status: "error"; error: Error }`), not a bag of optional fields that allows impossible combinations
+- Make a `switch` over a union exhaustive with a `never` check in `default`, so a new variant fails the typecheck
+- `satisfies` over `as` to check a value against a type
+
 ## Architecture
 
 - Centralise business logic in the API and keep the frontend simple

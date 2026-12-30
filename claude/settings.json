@@ -89,10 +89,6 @@
     ],
     "defaultMode": "bypassPermissions"
   },
-  "skillOverrides": {
-    "cleanup": "off",
-    "code-simplifier": "off"
-  },
   "hooks": {
     "Notification": [
       {

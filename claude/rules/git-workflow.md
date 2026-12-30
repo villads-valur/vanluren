@@ -29,6 +29,7 @@ A project is a container dir with `main/` plus sibling `{issue-id}-{slug}/` work
 2. **Work inside the worktree**: all issue changes happen in `{issue-id}-{slug}/`, never in the container. `main/` is only for hotfixes and small fix branches
 3. **Context**: read `.claude/planning.md` in the worktree if it exists, and the linked Linear/GitHub issue including comments
 4. **After opening a PR**: `bork integration attach-pr <pr-number>` (inside an agent session the issue ID comes from `BORK_ISSUE_ID`)
+5. **When you report done**: list the finishing steps and how each ended (pre-review, PR number, review-session rounds, CI), and name any you skipped, so I don't have to ask
 
 ## Bork IDs are internal
 

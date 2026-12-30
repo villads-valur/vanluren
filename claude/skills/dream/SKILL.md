@@ -23,6 +23,7 @@ My rules, skills, `CLAUDE.md` and `settings.json` are symlinks into a **public**
 - `dotfiles`: a generic change to those files. It must make sense without the session it came from: no employer, client, colleague or customer names, no internal URLs, repo/service names, ticket IDs, hostnames, paths under work projects, and no quotes from work sessions. If it can't be phrased generically, it isn't `dotfiles`
 - `local`: anything specific to one project. Goes to that project's `CLAUDE.local.md` (in the project root, untracked) or its memory folder `~/.claude/projects/<project-dir>/memory/`. Never to the symlinked paths above
 - `memory`: tidying an existing memory folder (merge, fix, delete). Local by nature
+- `tool`: the cause is in a tool I maintain myself (e.g. bork). Fix it there with an issue in that project, instead of adding a rule, skill or hook here that works around it
 
 A finding seen **only** in `work` sessions is `local` or `memory`, never `dotfiles`, unless the same pattern also shows up in a `personal` session. Work sessions can contain customer data: never copy their content into the report beyond what a finding needs, and never more than a short paraphrase.
 
@@ -49,6 +50,25 @@ The one exception is `writing` findings (below): how I want text written is abou
    - Interactive: write it to `<date>/report.md` next to the digest and print the path and finding count
 5. **Backlog**: count the `- Status: open` lines across all reports. Above 20, add at most 3 new findings, and start the report with an "Apply first" list of the 5 open ones that would remove the most friction (date, number, one line why)
 
+### Explaining a finding
+
+I read these days later, with no memory of the sessions. Every finding has to make sense by itself, in plain words, before I see a diff:
+
+- **Problem**: what happens today, told as a small story. Say what the skill, hook or file does before saying what's wrong with it
+- **Why fix it**: what it costs me, and how often
+- **Fix**: what will be different for me afterwards, then how it's done
+- **Catch**: what gets worse or could go wrong. Leave it out if there's nothing
+
+One or two short sentences each. No finding numbers, function names or rule names in place of an explanation.
+
+Bad: "The guard blocks rename-then-push (20 ×). Treat a named branch as an explicit refspec."
+
+Good:
+
+- Problem: a hook checks every shell command and blocks pushes from branches with an internal name. Agents rename the branch and push in one command, but the hook looks before the rename has happened, so it blocks them for following the rule
+- Why fix it: it happened in 20 sessions, and each time the agent had to start over
+- Fix: renaming and pushing in one command works. The hook checks the new name instead of the old one
+
 ### Report format
 
 ```markdown
@@ -56,12 +76,16 @@ The one exception is `writing` findings (below): how I want text written is abou
 
 <sessions> sessions (<personal> personal, <work> work). <one line on the overall pattern>
 
-## 1. <short title>
+## 1. <short title that says what gets better>
 
-- Target: dotfiles | local (<project>) | memory (<project>)
+- Problem: <what happens today>
+- Why fix it: <what it costs me, and how often>
+- Fix: <what's different for me, then how>
+- Catch: <the downside, if any>
+- Target: dotfiles | local (<project>) | memory (<project>) | tool (<project>)
 - Kind: correction | broken-rule | dead-weight | skill | friction | memory | writing
 - Evidence: <count> × in <sessions or projects>, <short paraphrase or, for personal sessions only, a short quote>
-- Change: <file> — <what and why, one or two lines>
+- Change: <file>
 
   ```diff
   <proposed diff>
@@ -73,8 +97,9 @@ The one exception is `writing` findings (below): how I want text written is abou
 ## apply
 
 1. With a date, open that report. Without one, collect the `Status: open` findings from all reports (`grep -n '^- Status: open' ~/.claude/dreams/*/report*.md`). Close the ones a later report calls superseded or covered, after showing me the list. Then take the latest report's "Apply first" list, then the rest newest first, at most 10 per sitting. Check each diff against the current file, as older ones may no longer fit
-2. Go through them one at a time: show title, evidence and diff, then ask accept / edit / reject / skip (AskUserQuestion, batch up to 4 small ones). Write the answer back to `Status:` (`accepted`, `rejected: <reason>`, `skipped`)
+2. Go through them in small batches (at most 4). First explain each one as Problem / Why fix it / Fix / Catch (see "Explaining a finding"), and rewrite older findings that aren't written that way. Show the diff only if I ask or the exact wording is what I'm deciding on. Then ask accept / edit / reject / skip (AskUserQuestion, where each question says what the problem is and what will change). Write the answer back to `Status:` (`accepted`, `rejected: <reason>`, `skipped`)
 3. Apply accepted ones:
    - `memory` and `local`: edit the files directly
+   - `tool`: start an issue in that project (`bork issue start "Title" --project <name> --prompt "..."`) with the problem, the evidence and the wanted result
    - `dotfiles`: re-check the diff against the public-repo rule first. If anything work-related slipped in, rewrite it generically or drop it and tell me. For `writing` rules, also check that every example is invented. Then, in the dotfiles bork project (`~/code/personal/vanluren`), create an issue (`bork issue create "Dream <date>"`) and its worktree (`bork worktree <id> dream-<date>`), make all accepted `dotfiles` changes there (never in `main/`), commit, and ask before pushing or opening the PR
 4. Summarise: applied, rejected, left open

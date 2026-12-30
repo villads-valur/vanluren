@@ -26,7 +26,7 @@ Get a PR into shape before a human looks at it: review it for issues, simplify t
    - If the current branch isn't the PR's head branch, find its bork worktree (`git worktree list`) and `cd` there. If there's no worktree, ask before running `gh pr checkout`.
    - If the working tree has uncommitted changes, stop and ask, so the fixes stay separate from unrelated edits.
 
-3. **Review**: run the `review` skill on the PR (`/review <pr-number>`). Keep the findings.
+3. **Review**: run the `review` skill on the PR (`/review <pr-number>`). Keep the findings. It includes the `audit-react` skill when the PR has significant React or React Native code, so check that it ran when it should have, and don't run it twice.
 
 4. **Simplify**: check the size with `git diff --shortstat origin/<base>...HEAD`.
    - Under 50 changed lines (added plus removed): don't run `/simplify`, since it starts several review agents. Read the diff yourself for reuse, duplication and needless complexity, and fix what you find

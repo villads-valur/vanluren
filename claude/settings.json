@@ -89,10 +89,9 @@
     ],
     "defaultMode": "bypassPermissions"
   },
-  "model": "fable",
   "skillOverrides": {
-    "code-simplifier": "off",
-    "cleanup": "off"
+    "cleanup": "off",
+    "code-simplifier": "off"
   },
   "hooks": {
     "Notification": [
@@ -100,7 +99,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat > /dev/null; { [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ] && printf '{\"status\":\"WaitingInput\",\"updated_at\":%s}' \"$(date +%s)000\" > \"$BORK_STATUS_DIR/$BORK_SESSION.json\"; } || true"
+            "command": "if [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ]; then \"${BORK_BIN:-bork}\" agent-hook claude >/dev/null 2>&1; else cat >/dev/null; fi; true"
           }
         ]
       }
@@ -110,27 +109,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat > /dev/null; { [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ] && printf '{\"status\":\"WaitingPermission\",\"updated_at\":%s}' \"$(date +%s)000\" > \"$BORK_STATUS_DIR/$BORK_SESSION.json\"; } || true"
+            "command": "if [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ]; then \"${BORK_BIN:-bork}\" agent-hook claude >/dev/null 2>&1; else cat >/dev/null; fi; true"
           }
         ]
       }
     ],
     "PostToolUse": [
       {
-        "matcher": "AskUserQuestion",
+        "matcher": "*",
         "hooks": [
           {
             "type": "command",
-            "command": "cat > /dev/null; { [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ] && printf '{\"status\":\"WaitingInput\",\"updated_at\":%s}' \"$(date +%s)000\" > \"$BORK_STATUS_DIR/$BORK_SESSION.json\"; } || true"
-          }
-        ]
-      },
-      {
-        "matcher": "ExitPlanMode",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cat > /dev/null; { [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ] && printf '{\"status\":\"WaitingApproval\",\"updated_at\":%s}' \"$(date +%s)000\" > \"$BORK_STATUS_DIR/$BORK_SESSION.json\"; } || true"
+            "command": "if [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ]; then \"${BORK_BIN:-bork}\" agent-hook claude >/dev/null 2>&1; else cat >/dev/null; fi; true"
           }
         ]
       }
@@ -150,7 +140,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "TOOL=$(cat | grep -o '\"tool_name\":\"[^\"]*\"' | head -1 | cut -d'\"' -f4); { [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ] && printf '{\"status\":\"Busy\",\"activity\":\"%s\",\"updated_at\":%s}' \"$TOOL\" \"$(date +%s)000\" > \"$BORK_STATUS_DIR/$BORK_SESSION.json\"; } || true"
+            "command": "if [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ]; then \"${BORK_BIN:-bork}\" agent-hook claude >/dev/null 2>&1; else cat >/dev/null; fi; true"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ]; then \"${BORK_BIN:-bork}\" agent-hook claude >/dev/null 2>&1; else cat >/dev/null; fi; true"
           }
         ]
       }
@@ -160,7 +160,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat > /dev/null; { [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ] && printf '{\"status\":\"Idle\",\"updated_at\":%s}' \"$(date +%s)000\" > \"$BORK_STATUS_DIR/$BORK_SESSION.json\"; } || true"
+            "command": "if [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ]; then \"${BORK_BIN:-bork}\" agent-hook claude >/dev/null 2>&1; else cat >/dev/null; fi; true"
           }
         ]
       }
@@ -170,7 +170,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat > /dev/null; { [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ] && printf '{\"status\":\"Busy\",\"updated_at\":%s}' \"$(date +%s)000\" > \"$BORK_STATUS_DIR/$BORK_SESSION.json\"; } || true"
+            "command": "if [ -n \"$BORK_STATUS_DIR\" ] && [ -n \"$BORK_SESSION\" ]; then \"${BORK_BIN:-bork}\" agent-hook claude >/dev/null 2>&1; else cat >/dev/null; fi; true"
           }
         ]
       }

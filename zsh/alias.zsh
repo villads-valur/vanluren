@@ -39,7 +39,7 @@ alias hg='history | grep'
 alias kill-node="pkill -x node" # dev servers, MCP and language servers restart on demand
 
 # lazygit
-alias lg="lazygit"
+# alias lg="lazygit" # clashes with another CLI
 alias lazy="lazygit"
 alias lga="lazygit add"
 

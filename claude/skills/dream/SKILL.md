@@ -31,7 +31,7 @@ The one exception is `writing` findings (below): how I want text written is abou
 
 ## run
 
-1. **Digest**: use the file given in `$ARGUMENTS`, else run `${CLAUDE_SKILL_DIR}/extract.sh` and use the path it prints. Each `##` section is one session: `personal`/`work`, cwd, title, then my prompts (`you:`), slash commands (`cmd:`), `INTERRUPT`, `REJECTED` tool calls, `PERMISSION PROMPT`s, tool `ERROR`s and tool counts
+1. **Digest**: use the file given in `$ARGUMENTS`, else run `${CLAUDE_SKILL_DIR}/extract.sh` and use the path it prints. Each `##` section is one session, with only what happened since the last run (`started` can be weeks ago): `personal`/`work`, cwd, title, then my prompts (`you:`), slash commands (`cmd:`), `INTERRUPT`, `REJECTED` tool calls, `PERMISSION PROMPT`s, tool `ERROR`s and tool counts
 2. **Current setup**: read `~/.claude/CLAUDE.md`, `~/.claude/rules/*.md`, the `description` of each `~/.claude/skills/*/SKILL.md`, `~/.claude/settings.json` (permissions), every `~/.claude/projects/*/memory/MEMORY.md`, and the last 3 reports (don't re-propose something I rejected unless the evidence is new)
 3. **Look for** (signal over volume: one occurrence is an anecdote, two or more is a pattern):
    - **Corrections**: I said no, redirected, repeated myself, or interrupted. What rule would have prevented it?

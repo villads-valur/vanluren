@@ -71,9 +71,9 @@ Per PR, in `$TMPDIR/bork-review/` (`<id>` is the bork issue ID):
    ${CLAUDE_SKILL_DIR}/wait-for-report.sh <session> review-<agent>-<n> "$TMPDIR/bork-review/<id>-pr-<n>-report.md"
    ```
 
-   It exits with `DONE: ...` once the report exists, `FAILED: ...` if the reviewer exits or its window closes without one, or `STALLED: ...` with the last lines if the window hasn't changed for 10 minutes. Tell me in one line that the review is running and which window to watch, then keep working or end the turn. You'll be notified when it exits, so don't poll it, and never `sleep` in the foreground.
+   It exits with `DONE: ...` once the report exists, `FAILED: ...` if the reviewer exits or its window closes without one, or `STALLED: ...` with the last lines if the window hasn't changed for 3 minutes. Tell me in one line that the review is running and which window to watch, then keep working or end the turn. You'll be notified when it exits, so don't poll it, and never `sleep` in the foreground.
    - On `FAILED`: capture the pane, tell me what happened, and ask whether to relaunch
-   - On `STALLED`: read the last lines. If it's a slow command such as a test suite, run the wait script again. If it's waiting on a prompt, tell me right away what it asks. Never accept a trust prompt for me, and never report a review as running or done when it's stuck
+   - On `STALLED`: read the last lines. If it's thinking or running a slow command such as a test suite, run the wait script again without telling me. If it's waiting on a prompt, tell me right away what it asks. Never accept a trust prompt for me, and never report a review as running or done when it's stuck
 
 6. **Triage** each report as soon as it's ready. First compare `git -C <worktree> status --short` and `HEAD` with step 3. Any change you didn't make yourself came from the reviewer: show it to me before keeping or reverting it. The reviewer can be wrong, so check every finding against the code yourself before acting:
    - **Agree**: the problem is real and the fix is clear

@@ -7,7 +7,7 @@ set -uo pipefail
 session="$1"
 window="$2"
 report="$3"
-stall_after="${4:-600}"
+stall_after="${4:-180}"
 exit_marker="$report.exit"
 
 last_pane=""

@@ -13,7 +13,7 @@ For slop in prose (PRs, docs, Slack) use `deslop` instead.
 
 ## Rules of the audit
 
-1. **The project's DESIGN.md wins.** Read it first, in full (also `AGENTS.md`/`CLAUDE.md` and any lint rules about styling). The checks below are defaults. Where DESIGN.md says otherwise (a brand glow, a pulsing live dot, a middle dot in metadata, a serif for headings), it is a decision, not slop. Don't report it
+1. **The project's design rules win.** Read them first, in full: `DESIGN.md` or whatever the project uses instead (a design or style guide in the docs, the token or theme file, `AGENTS.md`/`CLAUDE.md`, lint rules about styling). The checks below are defaults. Where the project says otherwise (a brand glow, a pulsing live dot, a middle dot in metadata, a serif for headings), it is a decision, not slop. Don't report it. "DESIGN.md" below means these rules, wherever they live. If the project has none written down, say so at the top of the report, treat the token or theme file as the scale and palette, and expect more under "Rules to decide"
 2. **Report, then stop.** No edits before I approve. Fixes follow the project's normal workflow (worktree, branch, tests)
 3. **Realistic findings only.** Every finding names a file and line, the rule it breaks, and the fix. No "consider", no findings about taste the project hasn't written down. Those go under "Rules to decide"
 4. **Count before you read.** Run the mechanical checks first and report the numbers. They show where the slop is and keep the audit honest
@@ -29,13 +29,15 @@ From `$ARGUMENTS`:
 
 UI files are components, screens, style and token files, and translation or copy files. Skip tests and generated code.
 
+The checks apply to any UI stack (web, native, any styling approach). Code in the examples is only an example, so look for the same thing in the project's own syntax.
+
 ## The slop list
 
 Look for these first. Most checks below remove some of them:
 
 - Eyebrow text above a title
 - Pulse icons and glowing text
-- Section names that only label what is plainly below them, typically a label over a sheet's only list ("Options", "Formats")
+- Section names that only label what is plainly below them, typically a label over a sheet or dialog's only list ("Options")
 - All caps labels with wide letter-spacing
 - Sparkle icons
 - Separator lines between sections
@@ -50,9 +52,9 @@ Look for these first. Most checks below remove some of them:
 ### 1. Delete the text
 
 - A paragraph, heading or caption that restates what the visual next to it already shows (a chart with a sentence explaining the trend)
-- Supporting text under a title that adds nothing, helper text on a self-explaining control. A sheet's subtitle has to say something its title and options don't ("Pick players and a format." on a sheet that already shows both)
-- The same thing shown twice on one screen, data as well as copy. Each fact shows once (a "Winner" stat next to standings that already mark the winner)
-- A stat with no value yet ("Winner: None"). Leave it out until there is one
+- Supporting text under a title that adds nothing, helper text on a self-explaining control. A subtitle has to say something the title and the options below it don't ("Choose a plan and a billing period." above a plan picker and a period picker)
+- The same thing shown twice on one screen, data as well as copy. Each fact shows once (a "Status" stat next to a status badge, a stat that repeats the page title)
+- A stat with no value yet ("Assignee: None"). Leave it out until there is one
 - A placeholder that repeats its label (label "First name", placeholder "First name"). A placeholder is an example, or empty
 - Symbols standing in for icons or words in copy: arrows, check marks, bullets
 - Names that are poetic or vague where a role fits. A token, variant or component is named for what it does ("hover", "button-pressed"), not how it feels ("quiet", "soft", "whisper")
@@ -86,13 +88,13 @@ Look for these first. Most checks below remove some of them:
 
 - Every icon source in the project: packages, hand-drawn SVG components, emoji and text glyphs used as icons. More than one set is a finding, apart from the custom icons DESIGN.md allows
 - Count icon sizes and stroke widths. Each should come from a short list
-- An icon that doesn't show what the thing is. No sparkles (a sparkles icon on a GIF option)
-- An icon larger than the text it sits next to, an icon-only button with a touch target under 44 points
+- An icon that doesn't show what the thing is. No sparkles (a sparkles icon on an export option)
+- An icon larger than the text it sits next to, an icon-only button with a target smaller than the platform's minimum (about 44pt on iOS, 48dp on Android, 24px on web)
 
 ### 6. Real data
 
 - Read what the backend allows before judging mocks: schema, validation and limits (name lengths, list sizes, optional fields)
-- Seed data, storybook or showcase screens, screenshots and previews that only show the best case: short names, round numbers, full profiles
+- Seed data, component previews or showcase screens, screenshots and previews that only show the best case: short names, round numbers, full profiles
 - Each list and card against the worst case the backend allows: the longest name, one item, the maximum, empty, a tie, a missing avatar. Report what breaks from reading the layout (no truncation, a fixed width, a row that can't wrap)
 - Counts that read "1 members", old timestamps as "340 days ago"
 
@@ -101,8 +103,8 @@ Look for these first. Most checks below remove some of them:
 - State changes with no transition: content that appears, leaves or changes size abruptly
 - Motion where nothing changed: entrance animations on static content, staggered reveals on every list, anything that loops without a reason
 - Durations and easings that aren't the project's shared ones
-- Animations that ignore Reduce Motion
-- Pressables with no pressed feedback
+- Animations that ignore the reduced motion setting
+- Buttons and other tappable things with no pressed or hover feedback
 
 Only find these. If the project has motion skills installed (`improve-animations`, `remove-animations`, `find-animation-opportunities`, `animate`), name the one to run for the fix instead of proposing values yourself.
 
@@ -110,7 +112,7 @@ Only find these. If the project has motion skills installed (`improve-animations
 
 1. **Numbers**: one table of the mechanical counts (font sizes, off-scale values, raw colours, icon sources, sizes and strokes, durations, uppercase styles, sparkle icon imports, placeholders equal to their label)
 2. **Findings**: one table, worst first, with columns: where (`file:line`), check, what, fix. Group repeats of the same finding into one row with a count
-3. **Rules to decide**: things that look like slop but DESIGN.md is silent on. One line each, as a proposed rule with its reason, for me to accept or drop. Accepted rules go into DESIGN.md, so the next agent doesn't repeat it
+3. **Rules to decide**: things that look like slop but DESIGN.md is silent on. One line each, as a proposed rule with its reason, for me to accept or drop. Accepted rules go into DESIGN.md, so the next agent doesn't repeat it. If the project has no design rules file, offer to start a `DESIGN.md` from the accepted rules
 4. **Checks worth automating**: findings a lint rule or test would catch
 
 Then stop and ask which findings to fix.
@@ -120,4 +122,4 @@ Then stop and ask which findings to fix.
 - Smallest change that removes the finding. Deleting beats rewording
 - Swap an off-scale value for the nearest one on the scale, a raw colour for its token
 - Don't restyle a screen beyond the approved findings
-- Run the project's lint and tests, and list what I should look at on a device
+- Run the project's lint and tests, and list what I should look at in the running app

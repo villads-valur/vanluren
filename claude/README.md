@@ -42,6 +42,7 @@ claude/
 │   ├── review-session/
 │   ├── cleanup/
 │   ├── deslop/                # Rewrites text in my voice (see rules/writing-style.md)
+│   ├── deslop-ui/             # UI slop audit against the project's DESIGN.md
 │   ├── code-simplifier/
 │   ├── handoff/
 │   ├── land/
@@ -102,6 +103,7 @@ Claude Code merged custom commands into skills, so every skill here is both a `/
 | `review-session`             | Open yolo-mode Codex/Claude reviews of the bork issue's PRs in tmux windows, and `done` closes them (manual only) |
 | `cleanup`                    | Remove noise: useless comments, debug code, dead code      |
 | `deslop`                     | Rewrite text in my voice: no slop, semicolons or em-dashes |
+| `deslop-ui`                  | Audit a project's UI for slop against its design rules, report before fixing |
 | `code-simplifier`            | Simplify recently changed code without changing behaviour  |
 | `handoff`                    | Save the session to `planning.md` for `/compact`, a new session or a bork sub-issue (manual only) |
 | `land`                       | "Ready to merge?" check, and tidy-up after I merge (pull `main/`, move the bork issue to done) |

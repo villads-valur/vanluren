@@ -14,7 +14,7 @@ Create a worktree for a workstream via `bork`, then add a `.claude/` directory i
 ```
 {project}/                 # bork container dir, agents start here
 ├── main/                  # main branch worktree
-└── {issue-id}-{slug}/     # issue worktree, branch `{issue-id}/{slug}`
+└── {issue-id}-{slug}/     # issue worktree, branch `{TICKET-ID}/{slug}` or `{slug}`
 ```
 
 ## Templates
@@ -43,7 +43,7 @@ Bundled with this skill:
 2. **Create the worktree**
 
    - Issue already exists on the board: `bork worktree <issue-id> <slug>`
-   - New workstream with its own agent: `bork issue start "Title" --project <name> --prompt "..."` (add `--linear ENG-123` to link a ticket, `--model` to pick a model). Leave `--mode` at the default (build) unless I ask for plan mode. Don't pipe it into `head`: it gets killed halfway and leaves a half-created issue
+   - New workstream with its own agent: `bork issue start "Title" --project <name> --worktree --prompt "..."` (add `--linear ENG-123` to link a ticket, `--model` to pick a model). Leave `--mode` at the default (yolo) unless I ask for plan mode. Don't pipe it into `head`: it gets killed halfway and leaves a half-created issue
    - Don't use raw `git worktree add`, as bork won't track it
 
 3. **Switch to the worktree directory**: all subsequent file operations happen in `{issue-id}-{slug}/`

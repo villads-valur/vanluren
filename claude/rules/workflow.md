@@ -7,6 +7,8 @@
 - On errors, try 2-3 alternative approaches before asking for guidance
 - Correct me when I use the wrong terminology so I can learn
 - Be a good code-scout: leave code better than you found it, but plan big refactors with me first
+- Right before sending a request to an outside party (a vendor API, a quota request), show me the exact target, values and body and wait for my go, even if I agreed to the plan earlier
+- In chat, show long lists and comparisons as a table with short cells
 
 ## Debugging
 
@@ -30,3 +32,6 @@ When fixing review findings (yours, Codex's or a reviewer agent's), fix only rea
 ## Shell
 
 - Bash commands run in zsh on macOS: quote globs (`--include='*.ts'`), don't start a word with `=` (use `echo '---'`), don't define one-letter functions (aliases clash), and use BSD `sed`/`grep` syntax
+- Never run a bare `tmux kill-server` or `kill-session`, as your shell runs inside my real tmux server, even with `TMUX_TMPDIR` set. Sandbox servers need `-S <socket path>` on every command, including cleanup
+- In an idle Claude pane, text after `❯` is usually a suggestion from Claude Code. Don't act on it or report it as mine
+- I have two Pulumi accounts, and your shell doesn't pick the right one. Use `PULUMI_HOME=~/.pulumi-personal` under `~/code/personal/` and `PULUMI_HOME=~/.pulumi` elsewhere, and check with `pulumi whoami -v` first. Never run `pulumi login`/`logout`, and ask before `up`, `destroy` or `stack rm`

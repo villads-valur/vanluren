@@ -30,6 +30,7 @@ Usual stack: TypeScript, NestJS/Express, React/React Native, TypeORM/Prisma/Driz
 - Centralise business logic in the API and keep the frontend simple
 - Prefer pure functions and basic components
 - Default to React's built-in state and custom hooks over state libraries
+- Small saves that are easy to undo show at once (optimistic updates), and roll back with a message if they fail. Wait for the server only when it can't be undone or only the server can decide
 - Feature-based folders with colocated files
 
 ## Naming

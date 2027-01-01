@@ -16,6 +16,8 @@
 - I sometimes use "Update branch" on GitHub, so fetch before working on a pushed branch
 - I squash & merge PRs in the GitHub UI so the merge queue runs. Never merge to main from the CLI
 - Stack PRs that build on each other with `gh stack` (the `stacking-pr` skill), don't just point their bases at each other. Say whether it's a gh stack when you report on one
+- Only re-request review from someone whose latest review is "changes requested" (`gh pr view <n> --json reviews,reviewDecision`). Never on an approved PR or from someone who only commented, reply on the thread instead. Don't add named reviewers when the team is already requested
+- If GitHub rejects SSH, use HTTPS for that one command and leave git config and remotes alone: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/<owner>/<repo>.git <branch>` (same for `fetch`, then compare with `FETCH_HEAD`, as `origin/<branch>` isn't updated)
 
 ## Worktrees (bork)
 
@@ -24,7 +26,7 @@ A project is a container dir with `main/` plus sibling `{issue-id}-{slug}/` work
 1. **Find or create the worktree**
    - Existing issue: `bork issue show <issue-id>` and `git -C main worktree list`
    - Issue without a worktree: `bork worktree <issue-id> <slug>`
-   - New sub-task: `bork issue start "Title" --project <name> --prompt "..."` (creates issue, worktree and agent). Leave `--mode` at the default (build), and use `--mode plan` only when I ask for it. Never pipe it into `head`: closing the pipe kills it halfway and leaves a half-created issue. Run it plain, or redirect to a file and read that
+   - New sub-task: `bork issue start "Title" --project <name> --worktree --prompt "..."` (creates issue, worktree and agent). Without `--worktree`, `--slug` or `--base` there's no worktree until the agent makes one. Leave `--mode` at the default (yolo for Claude and Codex), and use `--mode plan` only when I ask for it. Check the pane afterwards, as a new agent can stop on the prompt to enable MCP servers. Never pipe it into `head`: closing the pipe kills it halfway and leaves a half-created issue. Run it plain, or redirect to a file and read that
    - Use bork rather than raw `git worktree add`, so bork tracks it
 2. **Work inside the worktree**: all issue changes happen in `{issue-id}-{slug}/`, never in the container. `main/` is only for hotfixes and small fix branches
 3. **Context**: read `.claude/planning.md` in the worktree if it exists, and the linked Linear/GitHub issue including comments

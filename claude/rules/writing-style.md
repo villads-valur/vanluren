@@ -15,6 +15,8 @@ How to write as me, or for me. Sections below override the defaults for that cha
 - British spelling: favour, behaviour, organisation, colour
 - Clean sentences in my plain register, but without my typos
 - Emojis only in Slack and PR review comments. None in docs, PR descriptions, tickets or commits
+- When I hand you a draft, fix wording, facts and typos, but don't add questions, asks or sections. Suggest those in one line outside the draft
+- Messages to people outside the company: say what happened in plain terms, with no flag keys, stack names, identities, commit or ticket IDs, or internal channels
 
 ## AI slop
 

@@ -11,7 +11,7 @@ Projects are managed with `bork` across git worktrees and tmux. Each project is 
 ├── .bork/                 # Bork state (config.toml, state.json)
 ├── AGENTS.md              # Project-level agent instructions
 ├── main/                  # Main branch worktree (git repo)
-└── {issue-id}-{slug}/     # Issue worktree, branch `{issue-id}/{slug}`
+└── {issue-id}-{slug}/     # Issue worktree, branch `{TICKET-ID}/{slug}` or `{slug}`
 ```
 
 - Agents start in the container directory. For issue work, `cd` into the issue's worktree first and work only there

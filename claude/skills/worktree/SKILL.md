@@ -14,7 +14,7 @@ Create a worktree for a workstream via `bork`, then add a `.claude/` directory i
 ```
 {project}/                 # bork container dir, agents start here
 ├── main/                  # main branch worktree
-└── {issue-id}-{slug}/     # issue worktree, branch `{issue-id}/{slug}`
+└── {issue-id}-{slug}/     # issue worktree, branch `{TICKET-ID}/{slug}` or `{slug}`
 ```
 
 ## Templates

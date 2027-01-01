@@ -43,7 +43,7 @@ Bundled with this skill:
 2. **Create the worktree**
 
    - Issue already exists on the board: `bork worktree <issue-id> <slug>`
-   - New workstream with its own agent: `bork issue start "Title" --project <name> --worktree --prompt "..."` (add `--linear ENG-123` to link a ticket, `--model` to pick a model). Leave `--mode` at the default (yolo for Claude and Codex) unless I ask for plan mode. Don't pipe it into `head`: it gets killed halfway and leaves a half-created issue
+   - New workstream with its own agent: `bork issue start "Title" --project <name> --worktree --prompt "..."` (add `--linear ENG-123` to link a ticket, `--model` to pick a model). Leave `--mode` at the default (yolo) unless I ask for plan mode. Don't pipe it into `head`: it gets killed halfway and leaves a half-created issue
    - Don't use raw `git worktree add`, as bork won't track it
 
 3. **Switch to the worktree directory**: all subsequent file operations happen in `{issue-id}-{slug}/`
